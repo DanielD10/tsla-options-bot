@@ -45,7 +45,7 @@ def model_iv(base: float, spot: float, strike: float) -> float:
 
 
 def half_spread(mid: float) -> float:
-    return max(MIN_TICK, min(0.03 * mid + 0.01, 0.5 * mid))
+    return max(MIN_TICK, min(0.01 * mid + 0.01, 0.5 * mid))
 
 
 def modeled_chain(spot: float, base_iv: float, today: date, r: float,

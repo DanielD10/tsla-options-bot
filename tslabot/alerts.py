@@ -24,12 +24,14 @@ def format_trade(t: Trade, res: ScanResult) -> str:
     kind = "credit" if t.is_credit else "debit"
     lines = [f"**{t.label}, TSLA {t.expiry:%b %d} ({t.dte} days)**  confidence {t.confidence:.0f}/100"]
     lines += [f"- {leg.describe()}" for leg in t.legs]
+    limit = (f"Don't take less than {_money(t.entry_low)}." if t.is_credit
+             else f"Don't pay more than {_money(t.entry_high)}.")
     lines.append(f"- Entry: limit order for a {kind} of {_money(t.entry_low)} to {_money(t.entry_high)} "
-                 f"(mid {_money(t.entry_mid)}). Don't chase past {_money(t.entry_high)}.")
+                 f"(mid {_money(t.entry_mid)}). {limit}")
     if t.is_credit:
         lines.append(f"- Take profit: buy it back at {_money(t.take_profit)} (keeps half the credit).")
         lines.append(f"- Stop: buy it back if it costs {_money(t.stop)}, or if TSLA closes "
-                     f"{t.invalidation_side} {_money(t.invalidation)}" if t.invalidation else
+                     f"{t.invalidation_side} {_money(t.invalidation)}." if t.invalidation else
                      f"- Stop: buy it back if it costs {_money(t.stop)}, or if TSLA closes past a short strike.")
     else:
         tgt = f", around TSLA {_money(t.target_underlying)}" if t.target_underlying else ""
@@ -65,8 +67,9 @@ def format_result(res: ScanResult) -> str:
                f"20-day realized {v.hv20:.0%}. Regime: {v.regime}. "
                f"Expected 30-day move about ±{_money(res.expected_move_30d)}.")
     if res.support or res.resistance:
-        out.append("**Levels:** support " + ", ".join(_money(x) for x in res.support[:2])
-                   + "; resistance " + ", ".join(_money(x) for x in res.resistance[:2]) + ".")
+        sup = ", ".join(_money(x) for x in res.support[:2]) or "none below (price at lows)"
+        res_ = ", ".join(_money(x) for x in res.resistance[:2]) or "none above (price at highs)"
+        out.append(f"**Levels:** support {sup}; resistance {res_}.")
     if res.events:
         out.append("**Upcoming events:** " + ", ".join(f"{e:%b %d}" for e in res.events) + ".")
     out.append("")

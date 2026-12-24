@@ -285,24 +285,27 @@ def _credit_pair(rows: pd.DataFrame, short_delta: float, put_side: bool, ctx: Co
             cand = beyond
     short = cand.iloc[(cand["delta"].abs() - short_delta).abs().argsort()].iloc[0]
     ks = float(short["strike"])
-    max_width = max(5.0, round(ctx.spot * 0.05 / 5) * 5)
+    # Width near 3.5% of the stock price ($10-15 on TSLA around $300-400). Narrow spreads on a stock
+    # that moves this much get stopped out on noise; much wider ones tie up too much risk.
+    target_w = max(ctx.spot * 0.035, 1.0)
+    max_width = ctx.spot * 0.07
     if put_side:
         longs = rows[(rows["strike"] < ks) & (ks - rows["strike"] <= max_width)]
     else:
         longs = rows[(rows["strike"] > ks) & (rows["strike"] - ks <= max_width)]
     if longs.empty:
         return None
-    best, best_ratio = None, -1.0
+    best, best_score = None, float("inf")
     for _, lr in longs.iterrows():
         width = abs(ks - float(lr["strike"]))
         credit = float(short["mid"]) - float(lr["mid"])
         if width <= 0 or credit <= 0:
             continue
         ratio = credit / width
-        # Favor the narrowest width that reaches a 1/3 credit; otherwise the best ratio.
-        score = ratio + (0.05 if ratio >= 0.33 else 0.0) - width / (max_width * 20)
-        if score > best_ratio:
-            best, best_ratio = lr, score
+        # distance from the target width, with a heavy penalty below a 20% credit-to-width ratio
+        score_ = abs(width - target_w) / target_w + (2.0 if ratio < 0.20 else 0.0)
+        if score_ < best_score:
+            best, best_score = lr, score_
     if best is None:
         return None
     return short, best
@@ -494,9 +497,11 @@ def score(trade: Trade, ctx: Context, cfg: dict, liquidity_known: bool = True) -
     # Structure vs levels (5)
     lv = 2.5
     if trade.strategy == "bull_put_credit" and ctx.support:
-        lv = 5.0 if trade.legs[0].strike <= ctx.support[0] else 1.0
+        near = (ctx.spot - ctx.support[0]) / ctx.spot <= 0.10
+        lv = 5.0 if trade.legs[0].strike <= ctx.support[0] else (1.0 if near else 3.0)
     elif trade.strategy == "bear_call_credit" and ctx.resistance:
-        lv = 5.0 if trade.legs[0].strike >= ctx.resistance[0] else 1.0
+        near = (ctx.resistance[0] - ctx.spot) / ctx.spot <= 0.10
+        lv = 5.0 if trade.legs[0].strike >= ctx.resistance[0] else (1.0 if near else 3.0)
     elif trade.strategy in ("long_call", "bull_call_debit") and ctx.resistance:
         room = (ctx.resistance[0] - ctx.spot) / ctx.spot
         lv = 5.0 if room > 0.04 else 1.5

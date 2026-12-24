@@ -85,8 +85,8 @@ def test_earnings_inside_expiry_costs_confidence(cfg):
 def test_scan_end_to_end(cfg, tmp_path, monkeypatch):
     import tslabot.engine as eng
     monkeypatch.setattr(eng, "IV_HISTORY", tmp_path / "iv.csv")
-    hist = synthetic_history(seed=3)
-    res = scan(FakeProvider(hist), cfg, now=datetime(2026, 1, 6, 11, 0, tzinfo=NY), record_iv=False)
+    hist = synthetic_history(seed=2)
+    res = scan(FakeProvider(hist, today=date(2026, 1, 6)), cfg, now=datetime(2026, 1, 6, 11, 0, tzinfo=NY), record_iv=False)
     text = format_result(res)
     assert "TSLA" in text and "You place every trade yourself" in text
     if res.best:
@@ -97,8 +97,8 @@ def test_scan_end_to_end(cfg, tmp_path, monkeypatch):
 
 
 def test_dedupe(cfg, tmp_path):
-    hist = synthetic_history(seed=3)
-    res = scan(FakeProvider(hist), cfg, now=datetime(2026, 1, 6, 11, 0, tzinfo=NY), record_iv=False)
+    hist = synthetic_history(seed=2)
+    res = scan(FakeProvider(hist, today=date(2026, 1, 6)), cfg, now=datetime(2026, 1, 6, 11, 0, tzinfo=NY), record_iv=False)
     if res.best is None:
         pytest.skip("no trade on this path")
     from tslabot.alerts import remember
