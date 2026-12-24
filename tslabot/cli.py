@@ -1,0 +1,75 @@
+"""Command line: python -m tslabot scan | backtest"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime
+
+from . import config
+from .config import ROOT
+
+
+def cmd_scan(args) -> int:
+    from .alerts import deliver, format_result, remember, should_send, write_reports
+    from .data import get_provider
+    from .engine import NY, market_open, scan
+
+    cfg = config.load(args.config)
+    now = datetime.now(NY)
+    if args.market_hours_only and not market_open(now):
+        print("Market closed; skipping scan.")
+        return 0
+    res = scan(get_provider(args.provider or cfg["provider"], cfg["symbol"]), cfg, now=now)
+    text = format_result(res)
+    write_reports(res, text)
+    print(text)
+    if args.notify and should_send(res, cfg, now):
+        sent = deliver(res, text)
+        remember(res, now)
+        print(f"\nSent via: {', '.join(sent) or 'nothing configured'}")
+    return 0
+
+
+def cmd_backtest(args) -> int:
+    import pandas as pd
+
+    from .backtest import report
+
+    cfg = config.load(args.config)
+    if args.csv:
+        hist = pd.read_csv(args.csv, parse_dates=["date"]).set_index("date")
+        hist.columns = [c.lower() for c in hist.columns]
+    else:
+        from .data import YahooProvider
+        hist = YahooProvider(cfg["symbol"]).history(years=args.years)
+    text, data = report(hist, cfg, split=args.split, seeds=args.seeds)
+    out = ROOT / "reports"
+    out.mkdir(exist_ok=True)
+    (out / "backtest.md").write_text(text)
+    (out / "backtest.json").write_text(json.dumps(data, indent=2, default=str))
+    print(text)
+    return 0
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="tslabot", description="TSLA options alert bot (alerts only, never trades)")
+    p.add_argument("--config", default=None)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("scan", help="scan now and print the best setup")
+    s.add_argument("--provider", choices=["yahoo", "tradier"])
+    s.add_argument("--notify", action="store_true", help="send the alert if it's new")
+    s.add_argument("--market-hours-only", action="store_true")
+    s.set_defaults(func=cmd_scan)
+    b = sub.add_parser("backtest", help="backtest the rules on daily history")
+    b.add_argument("--years", type=int, default=12)
+    b.add_argument("--csv", help="daily OHLCV csv with a date column instead of downloading")
+    b.add_argument("--split", help="YYYY-MM-DD to split the report into two periods")
+    b.add_argument("--seeds", type=int, default=20)
+    b.set_defaults(func=cmd_backtest)
+    args = p.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

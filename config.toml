@@ -1,0 +1,63 @@
+# TSLA options alert bot settings. Every number here is a rule the engine follows.
+# Edit and commit; the scheduled scan reads this file each run.
+
+symbol = "TSLA"
+provider = "yahoo"          # "yahoo" (free, no key, ~15 min delayed) or "tradier" (needs TRADIER_TOKEN)
+risk_free_rate = 0.04       # used if the live 13-week T-bill rate can't be read
+min_confidence = 60         # alerts below this score are logged, not sent
+
+[risk]
+# Required before alerts are treated as live. Leave 0 to run in paper mode:
+# alerts still go out, marked PAPER, with per-contract risk and no position size.
+account_size = 0            # dollars in the account you'd trade from
+max_loss_per_trade = 0      # most you're willing to lose on one trade, dollars
+max_contracts = 10
+
+[trend]
+bull_threshold = 0.35       # trend score in [-1, 1]; above this is bullish
+bear_threshold = -0.35
+min_adx = 18                # below this the trend is too weak to trade direction
+overbought_rsi = 75
+oversold_rsi = 25
+
+[volatility]
+low_iv_rank = 30            # below: buy premium (long options / debit spreads)
+high_iv_rank = 50           # above: sell premium (credit spreads / iron condors)
+min_iv_history_days = 60    # until this many daily IV snapshots exist, HV rank is used as a proxy
+
+[dte]
+long_option = [30, 60, 45]  # [min, max, target] days to expiry
+debit_spread = [21, 45, 30]
+credit_spread = [30, 50, 40]
+iron_condor = [30, 50, 40]
+
+[delta]
+long_option = 0.60
+debit_long = 0.55
+debit_short = 0.30
+credit_short = 0.25
+condor_short = 0.16
+
+[liquidity]
+min_open_interest = 300
+min_volume = 10
+max_spread_pct = 0.08       # bid-ask spread as a share of mid, per leg
+max_spread_abs = 0.15       # or this many dollars, whichever is looser
+
+[exits]
+long_take_profit = 0.60     # +60% on premium paid
+long_stop = 0.50            # -50% of premium paid
+spread_take_profit = 0.50   # capture 50% of max profit (debit) or 50% of credit (credit)
+debit_stop = 0.50           # lose 50% of debit paid
+credit_stop_multiple = 2.0  # close when the spread costs 2x the credit received
+time_exit_dte = 21          # close credit trades and long options at 21 days left
+debit_time_exit_dte = 7
+
+[events]
+earnings_penalty = 15       # confidence points removed when the expiry spans earnings
+# Other dates to treat like earnings (YYYY-MM-DD), e.g. FOMC decisions, deliveries reports.
+extra_event_dates = []
+
+[alerts]
+cooldown_hours = 20         # don't repeat the same setup inside this window
+repeat_if_confidence_up = 10
