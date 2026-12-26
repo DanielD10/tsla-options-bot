@@ -124,7 +124,11 @@ def read_vol(current_iv: float, hv20: float, iv_history: pd.Series | None,
         rank, pct = rank_and_percentile(s, 252)
         source = "iv_history"
     if rank is None:
-        rank, pct = rank_and_percentile(hv_series, 252)
+        # No IV history yet: rank today's implied vol against the past year of realized vol.
+        # Ranking realized vol against itself would call IV "high" on days when options are
+        # actually cheap relative to how much the stock has been moving.
+        s = pd.concat([hv_series.dropna().iloc[-251:], pd.Series([current_iv])], ignore_index=True)
+        rank, pct = rank_and_percentile(s, 252)
         rank = 50.0 if rank is None else rank
         pct = 50.0 if pct is None else pct
     ratio = current_iv / hv20 if hv20 and hv20 > 0 else float("nan")

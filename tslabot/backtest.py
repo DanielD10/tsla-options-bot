@@ -165,11 +165,12 @@ def run(hist: pd.DataFrame, cfg: dict, start: str | None = None, end: str | None
     while i < i_end:
         row = df.iloc[i]
         trend = read_trend(row, cfg)
-        rank, pct = ind.rank_and_percentile(df["hv20"].iloc[: i + 1], 252)
+        iv_now = float(base_iv.iloc[i])
+        hv_hist = df["hv20"].iloc[: i].dropna().iloc[-251:]
+        rank, pct = ind.rank_and_percentile(pd.concat([hv_hist, pd.Series([iv_now])], ignore_index=True), 252)
         if rank is None:
             i += 1
             continue
-        iv_now = float(base_iv.iloc[i])
         vol = VolRead(iv=iv_now, hv20=float(row["hv20"]), iv_rank=rank, iv_percentile=pct,
                       regime=classify_vol(rank, cfg), source="hv_proxy", iv_hv_ratio=IV_PREMIUM)
         direction = trend.direction
