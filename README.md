@@ -33,7 +33,13 @@ of these fired on the latest or previous daily bar, in the direction of the tren
 
 With no trigger, the scan says the setup is waiting and lists what it's watching for.
 
-## Strategy by regime
+## Mode
+
+`mode = "buy_options"` (the default): the bot only buys single options, 1 contract per alert.
+A bullish trigger buys a call, a bearish trigger buys a put, around 0.60 delta and 30-60 days out.
+`mode = "all"` brings back the spread and credit-spread menu below.
+
+## Strategy by regime (mode = "all")
 
 Every trade has a fixed maximum loss. No naked short options.
 
@@ -47,7 +53,8 @@ Every trade has a fixed maximum loss. No naked short options.
 
 ## Exit rules
 
-- Long options: take profit at +60%, stop at -50% or if TSLA closes past the invalidation level, out at 21 days left.
+- Long options: stop at -50% or if TSLA closes past the invalidation level. At +50% you get a
+  FIRST TARGET alert: take it, or hold and the stop moves up to +25%. Full target +100%. Out at 21 days left.
 - Debit spreads: take 50% of max profit, stop at -50% of the debit, out at 7 days left.
 - Credit spreads and condors: buy back at 50% of the credit, stop when it costs 2x the credit or TSLA closes past a short strike, out at 21 days left.
 

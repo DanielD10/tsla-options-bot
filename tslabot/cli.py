@@ -58,6 +58,23 @@ def cmd_backtest(args) -> int:
     return 0
 
 
+def cmd_compare(args) -> int:
+    import json as _json
+
+    from .backtest import compare
+    from .data import YahooProvider
+
+    cfg = config.load(args.config)
+    hist = YahooProvider(cfg["symbol"]).history(years=args.years)
+    text, data = compare(hist, cfg)
+    out = ROOT / "reports"
+    out.mkdir(exist_ok=True)
+    (out / "compare.md").write_text(text)
+    (out / "compare.json").write_text(_json.dumps(data, indent=2, default=str))
+    print(text)
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="tslabot", description="TSLA options alert bot (alerts only, never trades)")
     p.add_argument("--config", default=None)
@@ -73,6 +90,9 @@ def main(argv=None) -> int:
     b.add_argument("--split", help="YYYY-MM-DD to split the report into two periods")
     b.add_argument("--seeds", type=int, default=20)
     b.set_defaults(func=cmd_backtest)
+    cp = sub.add_parser("compare", help="compare exit styles on real history")
+    cp.add_argument("--years", type=int, default=12)
+    cp.set_defaults(func=cmd_compare)
     args = p.parse_args(argv)
     return args.func(args)
 

@@ -35,7 +35,12 @@ def format_trade(t: Trade, res: ScanResult) -> str:
                      f"- Stop: buy it back if it costs {_money(t.stop)}, or if TSLA closes past a short strike.")
     else:
         tgt = f", around TSLA {_money(t.target_underlying)}" if t.target_underlying else ""
-        lines.append(f"- Take profit: sell at {_money(t.take_profit)}{tgt}.")
+        if t.first_target:
+            lines.append(f"- First target: {_money(t.first_target)} (+50%). I'll alert you there: take it, "
+                         f"or hold with the stop raised to lock in a gain.")
+            lines.append(f"- Full target: sell at {_money(t.take_profit)} (+100%){tgt}.")
+        else:
+            lines.append(f"- Take profit: sell at {_money(t.take_profit)}{tgt}.")
         lines.append(f"- Stop: sell at {_money(t.stop)}, or if TSLA closes {t.invalidation_side} "
                      f"{_money(t.invalidation)}.")
     lines.append(f"- Time exit: close by {t.time_exit:%b %d} if neither has hit.")
@@ -44,7 +49,7 @@ def format_trade(t: Trade, res: ScanResult) -> str:
                  f"Breakeven {' / '.join(_money(b) for b in t.breakevens)}. "
                  f"Chance of profit at expiry about {t.pop:.0%}.")
     if t.contracts is not None:
-        lines.append(f"- Size: {t.contracts} contract(s) for your max loss per trade.")
+        lines.append(f"- Size: {t.contracts} contract(s), about {_money(t.entry_high * 100 * t.contracts)} to open.")
     for n in t.notes:
         lines.append(f"- Note: {n}")
     lines.append("- After this alert I watch the trade on every scan and send a SELL / CLOSE alert when "
@@ -55,7 +60,7 @@ def format_trade(t: Trade, res: ScanResult) -> str:
 
 def format_result(res: ScanResult, position_lines: list[str] | None = None) -> str:
     tr, v = res.trend, res.vol
-    head = "PAPER ALERT (risk limits not set)" if res.paper else "ALERT"
+    head = "PAPER ALERT (risk limits not set)" if res.paper else "BUY ALERT"
     out = []
     if res.best:
         out.append(f"### TSLA options {head}: {res.best.label}")

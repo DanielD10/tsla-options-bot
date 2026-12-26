@@ -12,7 +12,9 @@ DEFAULTS: dict = {
     "provider": "yahoo",
     "risk_free_rate": 0.04,
     "min_confidence": 60,
-    "risk": {"account_size": 0, "max_loss_per_trade": 0, "max_contracts": 10},
+    "mode": "buy_options",
+    "risk": {"account_size": 0, "max_loss_per_trade": 0, "max_contracts": 10,
+             "contracts_per_trade": 1},
     "trend": {"bull_threshold": 0.35, "bear_threshold": -0.35, "min_adx": 18,
               "overbought_rsi": 75, "oversold_rsi": 25},
     "volatility": {"low_iv_rank": 30, "high_iv_rank": 50, "min_iv_history_days": 60},
@@ -22,7 +24,8 @@ DEFAULTS: dict = {
               "credit_short": 0.25, "condor_short": 0.16},
     "liquidity": {"min_open_interest": 300, "min_volume": 10,
                   "max_spread_pct": 0.08, "max_spread_abs": 0.15},
-    "exits": {"long_take_profit": 0.60, "long_stop": 0.50, "spread_take_profit": 0.50,
+    "exits": {"long_take_profit": 1.00, "long_first_target": 0.50, "long_trail_lock": 0.25,
+              "long_stop": 0.50, "spread_take_profit": 0.50,
               "debit_stop": 0.50, "credit_stop_multiple": 2.0, "time_exit_dte": 21,
               "debit_time_exit_dte": 7},
     "events": {"earnings_penalty": 15, "extra_event_dates": []},
@@ -52,4 +55,6 @@ def load(path: str | Path | None = None) -> dict:
 
 def is_live(cfg: dict) -> bool:
     r = cfg["risk"]
+    if r.get("contracts_per_trade", 0) > 0:
+        return True
     return r.get("account_size", 0) > 0 and r.get("max_loss_per_trade", 0) > 0

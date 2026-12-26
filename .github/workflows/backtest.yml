@@ -22,10 +22,12 @@ jobs:
       - run: python -m pytest -q
       - name: Backtest on real TSLA history
         run: python -m tslabot backtest --years 12 --seeds 20
+      - name: Compare exit styles
+        run: python -m tslabot compare --years 12
       - name: Commit report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/backtest.md reports/backtest.json
+          git add reports/backtest.md reports/backtest.json reports/compare.md reports/compare.json
           git diff --cached --quiet || git commit -m "Backtest report $(date -u +%Y-%m-%d)"
           git push || (git pull --rebase && git push)

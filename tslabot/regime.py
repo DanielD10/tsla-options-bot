@@ -147,9 +147,18 @@ STRATEGY_MAP = {
 }
 
 
-def pick_strategy(trend: TrendRead, vol: VolRead) -> str | None:
+BUY_OPTIONS_MAP = {"bull": "long_call", "bear": "long_put"}
+
+
+def strategy_for(direction: str, regime: str, cfg: dict | None = None) -> str | None:
+    if cfg is not None and cfg.get("mode") == "buy_options":
+        return BUY_OPTIONS_MAP.get(direction)
+    return STRATEGY_MAP.get((direction, regime))
+
+
+def pick_strategy(trend: TrendRead, vol: VolRead, cfg: dict | None = None) -> str | None:
     """Defined-risk strategy for the regime, or None when there's no edge to trade."""
-    return STRATEGY_MAP.get((trend.direction, vol.regime))
+    return strategy_for(trend.direction, vol.regime, cfg)
 
 
 STRATEGY_LABELS = {

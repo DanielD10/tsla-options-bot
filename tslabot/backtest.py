@@ -22,7 +22,7 @@ import pandas as pd
 from . import greeks as G
 from . import indicators as ind
 from . import triggers as trig
-from .regime import STRATEGY_MAP, VolRead, classify_vol, read_trend
+from .regime import VolRead, classify_vol, read_trend, strategy_for
 from .trades import Context, Trade, build_trade, score
 
 IV_PREMIUM = 1.10   # model IV = blended realized vol x this
@@ -98,6 +98,7 @@ class Fill:
     reason: str
     confidence: float
     direction: str
+    entry_pct_spot: float = 0.0   # premium as a share of the stock price, to translate cost into today's dollars
 
 
 def _exit_loop(trade: Trade, dfi: pd.DataFrame, start_i: int, base_iv: pd.Series, r: float, cfg: dict):
@@ -108,6 +109,11 @@ def _exit_loop(trade: Trade, dfi: pd.DataFrame, start_i: int, base_iv: pd.Series
     else:
         max_loss_ps = entry
     idx = dfi.index
+    X = cfg["exits"]
+    stop = trade.stop
+    long_single = trade.strategy in ("long_call", "long_put")
+    first = entry * (1 + X.get("long_first_target", 9e9)) if long_single else None
+    first_hit = False
     for j in range(start_i + 1, len(dfi)):
         d = idx[j].date()
         s = float(dfi["close"].iloc[j])
@@ -128,8 +134,11 @@ def _exit_loop(trade: Trade, dfi: pd.DataFrame, start_i: int, base_iv: pd.Series
                 elif val <= trade.take_profit:
                     reason = "target"
             else:
-                if val <= trade.stop:
-                    reason = "stop"
+                if first is not None and not first_hit and val >= first and first < trade.take_profit:
+                    first_hit = True
+                    stop = max(stop, entry * (1 + X.get("long_trail_lock", 0.0)))
+                if val <= stop:
+                    reason = "trail stop" if first_hit else "stop"
                 elif val >= trade.take_profit:
                     reason = "target"
         if reason is None and d >= trade.time_exit:
@@ -174,7 +183,7 @@ def run(hist: pd.DataFrame, cfg: dict, start: str | None = None, end: str | None
         vol = VolRead(iv=iv_now, hv20=float(row["hv20"]), iv_rank=rank, iv_percentile=pct,
                       regime=classify_vol(rank, cfg), source="hv_proxy", iv_hv_ratio=IV_PREMIUM)
         direction = trend.direction
-        if cfg["triggers"]["require"] and STRATEGY_MAP.get((direction, vol.regime)):
+        if cfg["triggers"]["require"] and strategy_for(direction, vol.regime, cfg):
             if not trig.for_direction(trig.find(df.iloc[max(0, i - 59): i + 1]), direction):
                 i += 1
                 continue
@@ -182,7 +191,7 @@ def run(hist: pd.DataFrame, cfg: dict, start: str | None = None, end: str | None
             direction = rng.choice(["bull", "bear"])
             trend = type(trend)(**{**trend.__dict__, "direction": direction,
                                    "score": abs(trend.score) * (1 if direction == "bull" else -1)})
-        strat = STRATEGY_MAP.get((direction, vol.regime))
+        strat = strategy_for(direction, vol.regime, cfg)
         if strat is None:
             i += 1
             continue
@@ -208,7 +217,8 @@ def run(hist: pd.DataFrame, cfg: dict, start: str | None = None, end: str | None
         fills.append(Fill(strategy=strat, entry_date=today, exit_date=df.index[j].date(),
                           entry=round(entry, 4), exit=round(val, 4), max_loss=round(max_loss_ps, 4),
                           pnl=round(pnl, 4), r_mult=round(pnl / max_loss_ps, 4) if max_loss_ps > 0 else 0.0,
-                          reason=reason, confidence=trade.confidence, direction=direction))
+                          reason=reason, confidence=trade.confidence, direction=direction,
+                          entry_pct_spot=round(entry / spot, 5)))
         i = j + 1
     return fills
 
@@ -355,3 +365,67 @@ def _verdict(d: dict) -> str:
     if fp.get("trades") and sp.get("trades") and (fp["expectancy_R"] > 0) != (sp["expectancy_R"] > 0):
         parts.append("The two halves of the period disagree, so results depend on the market regime.")
     return " ".join(parts)
+
+
+# ---------------------------------------------------------------- exit-style comparison
+
+def _variant(cfg: dict, **over) -> dict:
+    import copy
+    c = copy.deepcopy(cfg)
+    for path, val in over.items():
+        node = c
+        keys = path.split(".")
+        for k in keys[:-1]:
+            node = node[k]
+        node[keys[-1]] = val
+    return c
+
+
+def variants(cfg: dict) -> list[tuple[str, dict]]:
+    return [
+        ("Spreads picked by IV, +60% on long options (old rules)",
+         _variant(cfg, mode="all", **{"exits.long_take_profit": 0.60, "exits.long_first_target": 9.0})),
+        ("Buy 1 option, sell at +50%",
+         _variant(cfg, **{"exits.long_take_profit": 0.50, "exits.long_first_target": 9.0})),
+        ("Buy 1 option, hold for +100%, stop -50%",
+         _variant(cfg, **{"exits.long_first_target": 9.0})),
+        ("Buy 1 option, +50% alert then stop to +25%, target +100% (new default)", cfg),
+        ("New default with 0.50 delta (cheaper, more leverage)",
+         _variant(cfg, **{"delta.long_option": 0.50})),
+        ("New default with no entry trigger required",
+         _variant(cfg, **{"triggers.require": False})),
+    ]
+
+
+def compare(hist: pd.DataFrame, cfg: dict) -> tuple[str, dict]:
+    spot_now = float(hist["close"].iloc[-1])
+    rows, data = [], {}
+    for name, c in variants(cfg):
+        fills = run(hist, c)
+        s = summarize(fills)
+        longs = [f for f in fills if f.strategy in ("long_call", "long_put")]
+        if longs:
+            r = np.array([f.r_mult for f in longs])
+            s["hit_50pct"] = float((r >= 0.5).mean())
+            s["hit_100pct"] = float((r >= 0.95).mean())
+            s["worst_pct"] = float(r.min())
+            s["cost_today"] = float(np.median([f.entry_pct_spot for f in longs]) * spot_now * 100)
+        data[name] = s
+        rows.append((name, s))
+    lines = ["# Exit styles compared on real TSLA history", "",
+             f"Same triggers and data as the main backtest. One contract per trade. For long options, "
+             f"R is the return on the premium paid (+1.00R = doubled). Cost is the median premium for one "
+             f"contract scaled to today's TSLA price (${spot_now:,.2f}).", "",
+             "| Rules | Trades | Win rate | Avg per trade | 90% range | Hit +50% | Hit +100% | Worst | 1 contract costs |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for name, s in rows:
+        if not s.get("trades"):
+            lines.append(f"| {name} | 0 | | | | | | | |")
+            continue
+        lo, hi = s["expectancy_R_90ci"]
+        lines.append(
+            f"| {name} | {s['trades']} | {s['win_rate']:.0%} | {s['expectancy_R']:+.2f}R | {lo:+.2f} to {hi:+.2f} | "
+            f"{s.get('hit_50pct', 0):.0%} | {s.get('hit_100pct', 0):.0%} | {s.get('worst_pct', 0):+.0%} | "
+            f"${s.get('cost_today', 0):,.0f} |")
+    lines += ["", "Option prices are modeled with Black-Scholes (see backtest.md for the limits).", ""]
+    return "\n".join(lines), data

@@ -70,6 +70,7 @@ class Trade:
     confidence: float = 0.0
     confidence_parts: dict = field(default_factory=dict)
     contracts: int | None = None
+    first_target: float | None = None   # long options: the +50% level that raises the stop
 
     @property
     def label(self) -> str:
@@ -346,7 +347,9 @@ def _finish(strategy, legs, expiry, dte, T, em, spans_event, ctx: Context, cfg: 
             pop = 1 - pop
         max_loss, max_profit = entry * 100, None
         tp, stop = entry * (1 + X["long_take_profit"]), entry * (1 - X["long_stop"])
+        first = entry * (1 + X.get("long_first_target", X["long_take_profit"]))
         target_u = _underlying_for_value(legs[0], tp, T * (2 / 3), r, S)
+        first_u = _underlying_for_value(legs[0], first, T * (5 / 6), r, S)
         rr = (tp - entry) / (entry - stop)
         time_exit = expiry - timedelta(days=X["time_exit_dte"])
         breakevens = [be]
@@ -404,6 +407,11 @@ def _finish(strategy, legs, expiry, dte, T, em, spans_event, ctx: Context, cfg: 
     elif strategy in ("long_put", "bear_put_debit"):
         invalidation = _invalidation(ctx, bull=False)
         side = "above"
+    first_target = None
+    if strategy in ("long_call", "long_put") and X.get("long_first_target", 0) < X["long_take_profit"]:
+        first_target = round(first, 2)
+        if first_u:
+            notes.append(f"First target ${first:.2f} (+{X['long_first_target']:.0%}) comes around TSLA ${first_u:.2f}")
     if time_exit <= ctx.today:
         time_exit = ctx.today + timedelta(days=max(1, dte // 2))
 
@@ -419,6 +427,7 @@ def _finish(strategy, legs, expiry, dte, T, em, spans_event, ctx: Context, cfg: 
         invalidation=None if invalidation is None else round(invalidation, 2),
         invalidation_side=side, target_underlying=None if target_u is None else round(target_u, 2),
         reward_risk=float(rr), liquidity=liq, spans_event=spans_event, notes=notes,
+        first_target=first_target,
     )
 
 
@@ -525,6 +534,12 @@ def score(trade: Trade, ctx: Context, cfg: dict, liquidity_known: bool = True) -
 
 def size(trade: Trade, cfg: dict) -> Trade:
     R = cfg["risk"]
+    if R.get("contracts_per_trade", 0) > 0:
+        trade.contracts = int(R["contracts_per_trade"])
+        cap = R.get("max_loss_per_trade", 0)
+        if cap > 0 and trade.max_loss * trade.contracts > cap:
+            trade.notes.append(f"Max loss ${trade.max_loss * trade.contracts:,.0f} is over your ${cap:,.0f} limit")
+        return trade
     if R.get("max_loss_per_trade", 0) > 0 and trade.max_loss > 0:
         trade.contracts = int(min(R.get("max_contracts", 10), math.floor(R["max_loss_per_trade"] / trade.max_loss)))
         if trade.contracts == 0:

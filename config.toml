@@ -5,6 +5,9 @@ symbol = "TSLA"
 provider = "yahoo"          # "yahoo" (free, no key, ~15 min delayed) or "tradier" (needs TRADIER_TOKEN)
 risk_free_rate = 0.04       # used if the live 13-week T-bill rate can't be read
 min_confidence = 60         # alerts below this score are logged, not sent
+# "buy_options": only buy single calls (bullish trigger) or puts (bearish trigger), Daniel's style.
+# "all": pick spreads, credit spreads or condors by the volatility regime as well.
+mode = "buy_options"
 
 [risk]
 # Required before alerts are treated as live. Leave 0 to run in paper mode:
@@ -12,6 +15,7 @@ min_confidence = 60         # alerts below this score are logged, not sent
 account_size = 0            # dollars in the account you'd trade from
 max_loss_per_trade = 0      # most you're willing to lose on one trade, dollars
 max_contracts = 10
+contracts_per_trade = 1     # fixed size per alert; 0 = size from max_loss_per_trade
 
 [trend]
 bull_threshold = 0.35       # trend score in [-1, 1]; above this is bullish
@@ -45,7 +49,9 @@ max_spread_pct = 0.08       # bid-ask spread as a share of mid, per leg
 max_spread_abs = 0.15       # or this many dollars, whichever is looser
 
 [exits]
-long_take_profit = 0.60     # +60% on premium paid
+long_take_profit = 1.00     # final target: +100% on premium paid
+long_first_target = 0.50    # at +50% you get a "first target" alert: take it, or hold with the stop raised
+long_trail_lock = 0.25      # after the first target, the stop moves up to +25% so a winner can't turn into a loss
 long_stop = 0.50            # -50% of premium paid
 spread_take_profit = 0.50   # capture 50% of max profit (debit) or 50% of credit (credit)
 debit_stop = 0.50           # lose 50% of debit paid

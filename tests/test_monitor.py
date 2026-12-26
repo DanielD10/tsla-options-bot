@@ -71,7 +71,7 @@ class ChainProvider:
         return self.c[self.c["expiry"] == exp].drop(columns=["mid", "iv_calc", "delta"])
 
 
-@pytest.mark.parametrize("move,expect", [(1.12, "target"), (0.90, "stop"), (1.0, None)])
+@pytest.mark.parametrize("move,expect", [(1.25, "target"), (0.90, "stop"), (1.0, None)])
 def test_long_call_monitor_calls_the_exit(cfg, tmp_path, move, expect):
     ctx, t, pos, path = _position(cfg, tmp_path)
     day = ctx.today + timedelta(days=3)
@@ -119,3 +119,31 @@ def test_fill_comment_moves_the_exit_levels(cfg, tmp_path):
     assert tp1 > tp0
     assert P.FILL_RE.match("filled 4.35 x3").groups() == ("4.35", "3")
     assert P.SKIP_RE.match("skip") and P.CLOSED_RE.match("closed 6.10").group(1) == "6.10"
+
+
+def test_first_target_then_trailing_stop(cfg, tmp_path):
+    ctx, t, pos, path = _position(cfg, tmp_path)
+    day1 = ctx.today + timedelta(days=3)
+    up = ctx.spot * 1.12
+    now1 = datetime.combine(day1, datetime.min.time()).replace(hour=11, tzinfo=NY)
+    r1 = P.monitor(ChainProvider(up, 0.55, day1), None, up, now1, 0.04, cfg, path=path, read_comments=False)
+    assert r1.first_targets and not r1.exits
+    saved = P.load(path)[0]
+    assert saved["first_target_hit"] and saved["status"] == "watching"
+    _, stop = P.exit_levels(saved, cfg)
+    assert stop > P.entry_basis(saved)  # stop now locks in a gain
+    # falls back: the raised stop calls the exit
+    day2 = day1 + timedelta(days=2)
+    back = ctx.spot * 1.01
+    now2 = now1.replace(day=day2.day, month=day2.month, year=day2.year)
+    r2 = P.monitor(ChainProvider(back, 0.55, day2), None, back, now2, 0.04, cfg, path=path, read_comments=False)
+    assert [r for _, r, _ in r2.exits] == ["trail stop"]
+
+
+def test_buy_options_mode_only_buys_calls_or_puts(cfg):
+    from tslabot.regime import strategy_for
+    assert strategy_for("bull", "high", cfg) == "long_call"
+    assert strategy_for("bear", "low", cfg) == "long_put"
+    assert strategy_for("neutral", "high", cfg) is None
+    cfg2 = {**cfg, "mode": "all"}
+    assert strategy_for("bull", "high", cfg2) == "bull_put_credit"

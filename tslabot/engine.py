@@ -129,7 +129,7 @@ def scan(provider: Provider, cfg: dict, now: datetime | None = None, record_iv: 
     result.r = r
     result.triggers = trig.for_direction(trig.find(df), trend.direction)
 
-    primary = pick_strategy(trend, vol)
+    primary = pick_strategy(trend, vol, cfg)
     if primary is None:
         result.reason_no_trade = (
             f"No edge: trend is {trend.direction} and implied volatility is {vol.regime} "
@@ -140,7 +140,8 @@ def scan(provider: Provider, cfg: dict, now: datetime | None = None, record_iv: 
         result.reason_no_trade = "No options chain came back from the data source."
         return result
 
-    for strat in [primary] + ALTERNATIVES.get(primary, []):
+    alts = [] if cfg.get("mode") == "buy_options" else ALTERNATIVES.get(primary, [])
+    for strat in [primary] + alts:
         t = build_trade(strat, chain, exps, ctx, cfg)
         if t is not None:
             result.candidates.append(size(score(t, ctx, cfg), cfg))

@@ -65,6 +65,7 @@ def open_from_alert(trade: Trade, now: datetime, issue_number: int | None,
         "invalidation_side": trade.invalidation_side,
         "time_exit": trade.time_exit.isoformat(),
         "last_mark": None,
+        "first_target_hit": False,
         "events": [],
     }
     positions.append(pos)
@@ -84,7 +85,10 @@ def exit_levels(pos: dict, cfg: dict) -> tuple[float, float]:
     e = entry_basis(pos)
     s = pos["strategy"]
     if s in ("long_call", "long_put"):
-        return e * (1 + X["long_take_profit"]), e * (1 - X["long_stop"])
+        stop = e * (1 - X["long_stop"])
+        if pos.get("first_target_hit"):
+            stop = e * (1 + X.get("long_trail_lock", 0.0))
+        return e * (1 + X["long_take_profit"]), stop
     if s in ("bull_call_debit", "bear_put_debit"):
         return e + X["spread_take_profit"] * (pos["width"] - e), e * (1 - X["debit_stop"])
     return e * (1 - X["spread_take_profit"]), e * X["credit_stop_multiple"]
@@ -113,6 +117,33 @@ def price_position(pos: dict, chain: pd.DataFrame) -> dict | None:
     return {"mid": round(mid, 2), "natural": round(nat, 2)}
 
 
+def first_target_reached(pos: dict, mark: dict, cfg: dict) -> bool:
+    X = cfg["exits"]
+    if pos["strategy"] not in ("long_call", "long_put") or pos.get("first_target_hit"):
+        return False
+    ft = X.get("long_first_target")
+    if ft is None or ft >= X["long_take_profit"]:
+        return False
+    return mark["mid"] >= entry_basis(pos) * (1 + ft)
+
+
+def format_first_target(pos: dict, mark: dict, spot: float, now: datetime, cfg: dict) -> str:
+    lock = entry_basis(pos) * (1 + cfg["exits"].get("long_trail_lock", 0.0))
+    tp, _ = exit_levels(pos, cfg)
+    return "\n".join([
+        f"### FIRST TARGET HIT: {pos['label']} {date.fromisoformat(pos['expiry']):%b %d}",
+        f"TSLA ${spot:,.2f} at {now:%b %d %I:%M %p} ET. {pnl_text(pos, mark)}",
+        "",
+        "Your call:",
+        "- Take the gain now:",
+        closing_order(pos, mark),
+        f"- Or hold for the full target of ${tp:.2f}. I've raised the stop to ${lock:.2f}, so if it "
+        f"falls back there I'll tell you to sell and you still keep a gain.",
+        "",
+        "_Alert only. You place every trade yourself._",
+    ])
+
+
 def check_exit(pos: dict, mark: dict, spot: float, now: datetime, cfg: dict) -> str | None:
     tp, stop = exit_levels(pos, cfg)
     m = mark["mid"]
@@ -129,7 +160,7 @@ def check_exit(pos: dict, mark: dict, spot: float, now: datetime, cfg: dict) -> 
         if m >= tp:
             return "target"
         if m <= stop:
-            return "stop"
+            return "trail stop" if pos.get("first_target_hit") else "stop"
     inv, side = pos.get("invalidation"), pos.get("invalidation_side")
     if end_of_day and inv is not None:
         if (side == "below" and spot < inv) or (side == "above" and spot > inv):
@@ -147,6 +178,7 @@ def check_exit(pos: dict, mark: dict, spot: float, now: datetime, cfg: dict) -> 
 REASON_TEXT = {
     "target": "profit target hit",
     "stop": "stop hit",
+    "trail stop": "it fell back to the raised stop, so take the locked-in gain",
     "invalidation": "TSLA closed past the level that breaks the setup",
     "short strike breached": "TSLA closed past a short strike",
     "time": "time exit reached (too close to expiry to keep the edge)",
@@ -227,11 +259,11 @@ def apply_comments(positions: list[dict]) -> None:
                     pos["closed_at_price"] = float(m.group(1))
 
 
-def notify_exit(pos: dict, text: str) -> list[str]:
+def notify_exit(pos: dict, text: str, title: str | None = None) -> list[str]:
     from .alerts import send_discord, send_ntfy
     repo = os.environ.get("GITHUB_REPOSITORY")
     sent = []
-    title = f"SELL / CLOSE: TSLA {pos['label']} {date.fromisoformat(pos['expiry']):%b %d}"
+    title = title or f"SELL / CLOSE: TSLA {pos['label']} {date.fromisoformat(pos['expiry']):%b %d}"
     if repo:
         if _gh("POST", f"/repos/{repo}/issues", json={"title": title, "body": text, "labels": ["alert"]}):
             sent.append("github_issue")
@@ -249,6 +281,7 @@ def notify_exit(pos: dict, text: str) -> list[str]:
 @dataclass
 class MonitorResult:
     exits: list[tuple[dict, str, dict]] = field(default_factory=list)   # (position, reason, mark)
+    first_targets: list[tuple[dict, dict]] = field(default_factory=list)
     status_lines: list[str] = field(default_factory=list)
 
 
@@ -282,6 +315,14 @@ def monitor(provider, chain: pd.DataFrame | None, spot: float, now: datetime, r:
         out.status_lines.append(
             f"- {pos['label']} {exp:%b %d}: worth ${mark['mid']:.2f} vs entry ${entry_basis(pos):.2f}; "
             f"target ${tp:.2f}, stop ${stop:.2f}. {pnl_text(pos, mark)}")
+        if first_target_reached(pos, mark, cfg):
+            text = format_first_target(pos, mark, spot, now, cfg)
+            pos["first_target_hit"] = True
+            pos["events"].append({"at": now.isoformat(), "first_target": True, **mark})
+            out.first_targets.append((pos, mark))
+            if notify:
+                notify_exit(pos, text, title=f"FIRST TARGET: TSLA {pos['label']} {exp:%b %d} up 50%+")
+            print(text)
         reason = check_exit(pos, mark, spot, now, cfg)
         if reason:
             text = format_exit(pos, mark, reason, spot, now)
