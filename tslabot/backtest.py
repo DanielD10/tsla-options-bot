@@ -21,6 +21,7 @@ import pandas as pd
 
 from . import greeks as G
 from . import indicators as ind
+from . import triggers as trig
 from .regime import STRATEGY_MAP, VolRead, classify_vol, read_trend
 from .trades import Context, Trade, build_trade, score
 
@@ -172,6 +173,10 @@ def run(hist: pd.DataFrame, cfg: dict, start: str | None = None, end: str | None
         vol = VolRead(iv=iv_now, hv20=float(row["hv20"]), iv_rank=rank, iv_percentile=pct,
                       regime=classify_vol(rank, cfg), source="hv_proxy", iv_hv_ratio=IV_PREMIUM)
         direction = trend.direction
+        if cfg["triggers"]["require"] and STRATEGY_MAP.get((direction, vol.regime)):
+            if not trig.for_direction(trig.find(df.iloc[max(0, i - 59): i + 1]), direction):
+                i += 1
+                continue
         if rng is not None and direction != "neutral":
             direction = rng.choice(["bull", "bear"])
             trend = type(trend)(**{**trend.__dict__, "direction": direction,

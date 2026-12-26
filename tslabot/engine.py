@@ -11,7 +11,8 @@ import pandas as pd
 from . import indicators as ind
 from .config import ROOT, is_live
 from .data import Provider
-from .regime import TrendRead, VolRead, pick_strategy, read_trend, read_vol
+from . import triggers as trig
+from .regime import STRATEGY_LABELS, TrendRead, VolRead, pick_strategy, read_trend, read_vol
 from .trades import Context, Trade, atm_iv, build_trade, prepare_chain, score, size
 
 NY = ZoneInfo("America/New_York")
@@ -43,6 +44,10 @@ class ScanResult:
     delayed: bool = True
     reason_no_trade: str = ""
     indicators: dict = field(default_factory=dict)
+    triggers: list = field(default_factory=list)      # fresh triggers matching the trend direction
+    waiting_on_trigger: bool = False
+    chain: object = None                              # prepared chain, reused by the position monitor
+    r: float = 0.04
 
 
 def market_open(now: datetime | None = None) -> bool:
@@ -120,6 +125,10 @@ def scan(provider: Provider, cfg: dict, now: datetime | None = None, record_iv: 
                     ["sma20", "sma50", "sma200", "rsi14", "macd", "signal", "hist", "adx", "atr14", "hv20"]},
     )
 
+    result.chain = chain
+    result.r = r
+    result.triggers = trig.for_direction(trig.find(df), trend.direction)
+
     primary = pick_strategy(trend, vol)
     if primary is None:
         result.reason_no_trade = (
@@ -140,6 +149,13 @@ def scan(provider: Provider, cfg: dict, now: datetime | None = None, record_iv: 
         result.reason_no_trade = f"{primary} fits the regime but no contracts passed the liquidity filters."
         return result
     top = result.candidates[0]
+    if cfg["triggers"]["require"] and not result.triggers:
+        result.waiting_on_trigger = True
+        result.reason_no_trade = (
+            f"Setup fits ({top.label}, confidence {top.confidence:.0f}) but no entry trigger has fired. "
+            f"Watching for {trig.WATCH_FOR[trend.direction]}."
+        )
+        return result
     if top.confidence >= cfg["min_confidence"]:
         result.best = top
     else:

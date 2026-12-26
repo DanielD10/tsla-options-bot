@@ -97,6 +97,7 @@ def test_scan_end_to_end(cfg, tmp_path, monkeypatch):
 
 
 def test_dedupe(cfg, tmp_path):
+    cfg["triggers"]["require"] = False
     hist = synthetic_history(seed=2)
     res = scan(FakeProvider(hist, today=date(2026, 1, 6)), cfg, now=datetime(2026, 1, 6, 11, 0, tzinfo=NY), record_iv=False)
     if res.best is None:

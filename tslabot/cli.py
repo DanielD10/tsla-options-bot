@@ -11,6 +11,7 @@ from .config import ROOT
 
 
 def cmd_scan(args) -> int:
+    from . import positions
     from .alerts import deliver, format_result, remember, should_send, write_reports
     from .data import get_provider
     from .engine import NY, market_open, scan
@@ -20,13 +21,18 @@ def cmd_scan(args) -> int:
     if args.market_hours_only and not market_open(now):
         print("Market closed; skipping scan.")
         return 0
-    res = scan(get_provider(args.provider or cfg["provider"], cfg["symbol"]), cfg, now=now)
-    text = format_result(res)
-    write_reports(res, text)
+    provider = get_provider(args.provider or cfg["provider"], cfg["symbol"])
+    res = scan(provider, cfg, now=now)
+    # 1) watch open trades first, so a SELL never waits behind a new BUY
+    mon = positions.monitor(provider, res.chain, res.spot, now, res.r, cfg, notify=args.notify)
+    # 2) then look for a new entry
+    text = format_result(res, mon.status_lines)
+    write_reports(res, text, mon.status_lines)
     print(text)
     if args.notify and should_send(res, cfg, now):
-        sent = deliver(res, text)
+        sent, issue = deliver(res, text)
         remember(res, now)
+        positions.open_from_alert(res.best, now, issue)
         print(f"\nSent via: {', '.join(sent) or 'nothing configured'}")
     return 0
 

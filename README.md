@@ -18,6 +18,21 @@ entry range, profit target, stop, time exit, max loss and a confidence score.
 | Liquidity | Open interest, bid-ask spread (% and $) on every leg |
 | Events | Earnings dates (and any dates you add to `config.toml`); expiries that span one lose confidence |
 
+## Entry triggers
+
+The regime picks the structure. A trigger picks the day. The bot only sends a BUY alert when one
+of these fired on the latest or previous daily bar, in the direction of the trend:
+
+| Bullish | Bearish | Range (iron condor) |
+|---|---|---|
+| Pullback to the 21-day EMA that bounces | Rally into the 21-day EMA that turns down | Mid-range inside the Bollinger Bands, ADX under 20 |
+| Close above the 20-day high on 1.3x+ volume | Close below the 20-day low on 1.3x+ volume | |
+| MACD crosses above its signal | MACD crosses below its signal | |
+| RSI crosses back above 50 | RSI drops below 50 | |
+| Reclaims the 50-day average | Loses the 50-day average | |
+
+With no trigger, the scan says the setup is waiting and lists what it's watching for.
+
 ## Strategy by regime
 
 Every trade has a fixed maximum loss. No naked short options.
@@ -37,6 +52,21 @@ Every trade has a fixed maximum loss. No naked short options.
 - Credit spreads and condors: buy back at 50% of the credit, stop when it costs 2x the credit or TSLA closes past a short strike, out at 21 days left.
 
 All of it lives in `config.toml`.
+
+## Watching the trade and when to sell
+
+Every BUY alert becomes a tracked position in `data/positions.json`. Each scan re-prices the legs
+from the live chain and sends a **SELL / CLOSE** alert with the exact closing order and a limit
+price when the target, stop, setup break or time exit hits. Stops and targets are checked every
+scan; "TSLA closes past" levels only on the last scan of the day.
+
+Tell the bot what you did by commenting on the BUY alert's GitHub issue:
+
+- `filled 4.35` or `filled 4.35 x3`: your real price (and contracts). Targets and stops move to your fill.
+- `skip`: you didn't take it.
+- `closed 6.10`: you closed it yourself.
+
+With no comment, it tracks the alert's mid price as a paper entry, so you still get the exit call.
 
 ## Confidence score (0-100)
 

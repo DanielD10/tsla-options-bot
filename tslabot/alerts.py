@@ -47,10 +47,13 @@ def format_trade(t: Trade, res: ScanResult) -> str:
         lines.append(f"- Size: {t.contracts} contract(s) for your max loss per trade.")
     for n in t.notes:
         lines.append(f"- Note: {n}")
+    lines.append("- After this alert I watch the trade on every scan and send a SELL / CLOSE alert when "
+                 "the target, stop, setup break or time exit hits. Comment `filled 4.35` (add `x2` for 2 "
+                 "contracts) on this issue with your real price, or `skip` if you pass.")
     return "\n".join(lines)
 
 
-def format_result(res: ScanResult) -> str:
+def format_result(res: ScanResult, position_lines: list[str] | None = None) -> str:
     tr, v = res.trend, res.vol
     head = "PAPER ALERT (risk limits not set)" if res.paper else "ALERT"
     out = []
@@ -61,6 +64,8 @@ def format_result(res: ScanResult) -> str:
     out.append(f"TSLA {_money(res.spot)} at {res.as_of:%b %d %I:%M %p} ET"
                + (" (quotes about 15 min delayed)" if res.delayed else ""))
     out.append("")
+    if res.triggers:
+        out.append("**Trigger:** " + "; ".join(t.text for t in res.triggers) + ".")
     out.append(f"**Why:** trend is {tr.direction} (score {tr.score:+.2f}): " + "; ".join(tr.reasons[:5]) + ".")
     src = "from stored IV history" if v.source == "iv_history" else "estimated from realized volatility until IV history builds up"
     out.append(f"**Volatility:** 30-day IV {v.iv:.0%}, IV rank {v.iv_rank:.0f}, IV percentile {v.iv_percentile:.0f} ({src}). "
@@ -80,6 +85,9 @@ def format_result(res: ScanResult) -> str:
             out.append(f"\nRunner-up: {alt.label} {alt.expiry:%b %d}, confidence {alt.confidence:.0f}.")
     else:
         out.append(res.reason_no_trade)
+    if position_lines:
+        out.append("\n**Trades I'm watching:**")
+        out.extend(position_lines)
     out.append("\n_Alert only. You place every trade yourself. Not financial advice._")
     return "\n".join(out)
 
@@ -110,7 +118,7 @@ def remember(res: ScanResult, now: datetime, state_path: Path = STATE):
 
 # ---------------------------------------------------------------- delivery
 
-def write_reports(res: ScanResult, text: str):
+def write_reports(res: ScanResult, text: str, position_lines: list[str] | None = None):
     REPORTS.mkdir(exist_ok=True)
     (REPORTS / "latest_scan.md").write_text(text + "\n")
     payload = {
@@ -119,6 +127,9 @@ def write_reports(res: ScanResult, text: str):
         "best": res.best.to_dict() if res.best else None,
         "candidates": [c.to_dict() for c in res.candidates],
         "reason_no_trade": res.reason_no_trade,
+        "triggers": [t.__dict__ for t in res.triggers],
+        "waiting_on_trigger": res.waiting_on_trigger,
+        "positions": position_lines or [],
     }
     (REPORTS / "latest_scan.json").write_text(json.dumps(payload, indent=2, default=str))
 
@@ -142,27 +153,28 @@ def send_discord(text: str) -> bool:
     return r.ok
 
 
-def open_github_issue(title: str, text: str) -> bool:
+def open_github_issue(title: str, text: str) -> int | None:
     """Each alert becomes an issue labeled 'alert' in this repo, which is what the Claude
     channel's scheduled task reads to post alerts there."""
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if not token or not repo:
-        return False
+        return None
     r = requests.post(f"https://api.github.com/repos/{repo}/issues",
                       headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
                       json={"title": title, "body": text, "labels": ["alert"]}, timeout=15)
-    return r.ok
+    return r.json().get("number") if r.ok else None
 
 
-def deliver(res: ScanResult, text: str) -> list[str]:
-    title = f"TSLA {res.best.label} {res.best.expiry:%b %d}, confidence {res.best.confidence:.0f}"
+def deliver(res: ScanResult, text: str) -> tuple[list[str], int | None]:
+    title = f"BUY: TSLA {res.best.label} {res.best.expiry:%b %d}, confidence {res.best.confidence:.0f}"
     if res.paper:
         title = "[PAPER] " + title
     sent = []
-    if open_github_issue(title, text):
+    issue = open_github_issue(title, text)
+    if issue:
         sent.append("github_issue")
     if send_ntfy(title, text):
         sent.append("ntfy")
     if send_discord(text):
         sent.append("discord")
-    return sent
+    return sent, issue

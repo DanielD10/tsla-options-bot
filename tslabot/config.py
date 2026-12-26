@@ -26,6 +26,8 @@ DEFAULTS: dict = {
               "debit_stop": 0.50, "credit_stop_multiple": 2.0, "time_exit_dte": 21,
               "debit_time_exit_dte": 7},
     "events": {"earnings_penalty": 15, "extra_event_dates": []},
+    "triggers": {"require": True},
+    "monitor": {"close_check_after": "15:25"},
     "alerts": {"cooldown_hours": 20, "repeat_if_confidence_up": 10},
 }
 

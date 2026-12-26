@@ -58,6 +58,17 @@ earnings_penalty = 15       # confidence points removed when the expiry spans ea
 # Other dates to treat like earnings (YYYY-MM-DD), e.g. FOMC decisions, deliveries reports.
 extra_event_dates = []
 
+[triggers]
+# Only alert when a fresh entry trigger fired on the latest or previous daily bar
+# (pullback bounce, breakout, MACD or RSI-50 cross, 50-day reclaim, and the bearish mirrors).
+require = true
+
+[monitor]
+# After an entry alert the bot watches that trade and sends a SELL / CLOSE alert when an exit hits.
+# Stops and targets are checked on every scan; "TSLA closes beyond" levels only on the last scan
+# of the day (from 3:25 PM New York time), so intraday noise doesn't trigger them.
+close_check_after = "15:25"
+
 [alerts]
 cooldown_hours = 20         # don't repeat the same setup inside this window
 repeat_if_confidence_up = 10
