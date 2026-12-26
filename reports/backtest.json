@@ -1,53 +1,53 @@
 {
   "overall": {
-    "trades": 60,
-    "win_rate": 0.45,
-    "avg_win_R": 0.8006703703703703,
-    "avg_loss_R": -0.38764242424242423,
-    "expectancy_R": 0.14709833333333336,
+    "trades": 31,
+    "win_rate": 0.45161290322580644,
+    "avg_win_R": 1.0485071428571429,
+    "avg_loss_R": -0.4119176470588235,
+    "expectancy_R": 0.24762903225806449,
     "expectancy_R_90ci": [
-      -0.004261833333333349,
-      0.30407608333333336
+      -0.007731451612903208,
+      0.516846935483871
     ],
-    "profit_factor": 1.6899438720470286,
-    "max_drawdown": -0.05754586960469207,
-    "cagr_at_2pct_risk": 0.01615725288234593,
-    "final_equity_multiple": 1.1850798772643678,
-    "avg_days_held": 14.2
+    "profit_factor": 2.0962356838888416,
+    "max_drawdown": -0.03132026230998821,
+    "cagr_at_2pct_risk": 0.015393715618377879,
+    "final_equity_multiple": 1.1601359153628898,
+    "avg_days_held": 13.935483870967742
   },
   "first_part": {
-    "trades": 36,
-    "win_rate": 0.4722222222222222,
-    "avg_win_R": 0.8273235294117647,
-    "avg_loss_R": -0.42814736842105267,
-    "expectancy_R": 0.16471388888888888,
+    "trades": 18,
+    "win_rate": 0.4444444444444444,
+    "avg_win_R": 1.1271,
+    "avg_loss_R": -0.42001,
+    "expectancy_R": 0.26759444444444447,
     "expectancy_R_90ci": [
-      -0.03933819444444444,
-      0.3712056944444444
+      -0.06530083333333335,
+      0.6069247222222223
     ],
-    "profit_factor": 1.7289300290111618,
-    "max_drawdown": -0.05754586960469207,
-    "cagr_at_2pct_risk": 0.020224646752286413,
-    "final_equity_multiple": 1.1214208548674531,
-    "avg_days_held": 13.833333333333334
+    "profit_factor": 2.1468060284278945,
+    "max_drawdown": -0.03132026230998821,
+    "cagr_at_2pct_risk": 0.020839574311307674,
+    "final_equity_multiple": 1.0981573829273534,
+    "avg_days_held": 14.11111111111111
   },
   "second_part": {
-    "trades": 24,
-    "win_rate": 0.4166666666666667,
-    "avg_win_R": 0.7553599999999999,
-    "avg_loss_R": -0.3326714285714286,
-    "expectancy_R": 0.12067500000000003,
+    "trades": 13,
+    "win_rate": 0.46153846153846156,
+    "avg_win_R": 0.9437166666666666,
+    "avg_loss_R": -0.4003571428571429,
+    "expectancy_R": 0.2199846153846154,
     "expectancy_R_90ci": [
-      -0.11367583333333335,
-      0.38683562499999996
+      -0.17007692307692307,
+      0.687111923076923
     ],
-    "profit_factor": 1.6218491003564217,
-    "max_drawdown": -0.05051968541870668,
-    "cagr_at_2pct_risk": 0.011444434447154261,
-    "final_equity_multiple": 1.0567663978430635,
-    "avg_days_held": 14.75
+    "profit_factor": 2.020446030330062,
+    "max_drawdown": -0.027205111156472683,
+    "cagr_at_2pct_risk": 0.0109746960257322,
+    "final_equity_multiple": 1.0564386611601342,
+    "avg_days_held": 13.692307692307692
   },
-  "split": "2021-10-07",
+  "split": "2021-04-13",
   "by_strategy": {
     "long_call": {
       "trades": 31,
@@ -64,29 +64,13 @@
       "cagr_at_2pct_risk": 0.015393715618377879,
       "final_equity_multiple": 1.1601359153628898,
       "avg_days_held": 13.935483870967742
-    },
-    "long_put": {
-      "trades": 29,
-      "win_rate": 0.4482758620689655,
-      "avg_win_R": 0.5337692307692307,
-      "avg_loss_R": -0.36185,
-      "expectancy_R": 0.039634482758620686,
-      "expectancy_R_90ci": [
-        -0.12472965517241381,
-        0.2059234482758621
-      ],
-      "profit_factor": 1.1985283957440926,
-      "max_drawdown": -0.03095022187311806,
-      "cagr_at_2pct_risk": 0.0020099431721321004,
-      "final_equity_multiple": 1.021500896206352,
-      "avg_days_held": 14.482758620689655
     }
   },
   "random_direction_baseline": {
     "seeds": 20,
-    "expectancy_R_mean": 0.004339933573414841,
-    "win_rate_mean": 0.3839504906482585,
-    "share_of_seeds_beating_signal": 0.0
+    "expectancy_R_mean": 0.16088858183083496,
+    "win_rate_mean": 0.44020934734235695,
+    "share_of_seeds_beating_signal": 0.05
   },
   "buy_and_hold_return": 26.975354795660927,
   "period": [
@@ -94,34 +78,6 @@
     "2026-12-24"
   ],
   "fills": [
-    {
-      "strategy": "long_put",
-      "entry_date": "2016-01-11",
-      "exit_date": "2016-02-01",
-      "entry": 1.28,
-      "exit": 1.5019,
-      "max_loss": 1.28,
-      "pnl": 0.2219,
-      "r_mult": 0.1734,
-      "reason": "trail stop",
-      "confidence": 60.5,
-      "direction": "bear",
-      "entry_pct_spot": 0.09237
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2016-02-03",
-      "exit_date": "2016-02-08",
-      "entry": 0.96,
-      "exit": 2.2074,
-      "max_loss": 0.96,
-      "pnl": 1.2474,
-      "r_mult": 1.2993,
-      "reason": "target",
-      "confidence": 61.7,
-      "direction": "bear",
-      "entry_pct_spot": 0.08301
-    },
     {
       "strategy": "long_call",
       "entry_date": "2016-08-04",
@@ -221,48 +177,6 @@
       "entry_pct_spot": 0.06339
     },
     {
-      "strategy": "long_put",
-      "entry_date": "2018-02-08",
-      "exit_date": "2018-02-15",
-      "entry": 1.78,
-      "exit": 1.0678,
-      "max_loss": 1.78,
-      "pnl": -0.7122,
-      "r_mult": -0.4001,
-      "reason": "invalidation",
-      "confidence": 61.0,
-      "direction": "bear",
-      "entry_pct_spot": 0.0847
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2018-07-06",
-      "exit_date": "2018-07-27",
-      "entry": 2.28,
-      "exit": 2.3597,
-      "max_loss": 2.28,
-      "pnl": 0.0797,
-      "r_mult": 0.0349,
-      "reason": "time",
-      "confidence": 61.6,
-      "direction": "bear",
-      "entry_pct_spot": 0.11072
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2018-10-17",
-      "exit_date": "2018-10-23",
-      "entry": 4.16,
-      "exit": 3.3062,
-      "max_loss": 4.16,
-      "pnl": -0.8538,
-      "r_mult": -0.2052,
-      "reason": "invalidation",
-      "confidence": 66.5,
-      "direction": "bear",
-      "entry_pct_spot": 0.2296
-    },
-    {
       "strategy": "long_call",
       "entry_date": "2018-12-10",
       "exit_date": "2018-12-19",
@@ -275,90 +189,6 @@
       "confidence": 60.0,
       "direction": "bull",
       "entry_pct_spot": 0.10557
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2019-03-05",
-      "exit_date": "2019-03-11",
-      "entry": 2.41,
-      "exit": 1.7469,
-      "max_loss": 2.41,
-      "pnl": -0.6631,
-      "r_mult": -0.2751,
-      "reason": "invalidation",
-      "confidence": 68.1,
-      "direction": "bear",
-      "entry_pct_spot": 0.13072
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2019-03-15",
-      "exit_date": "2019-04-03",
-      "entry": 2.46,
-      "exit": 1.1777,
-      "max_loss": 2.46,
-      "pnl": -1.2823,
-      "r_mult": -0.5213,
-      "reason": "invalidation",
-      "confidence": 68.9,
-      "direction": "bear",
-      "entry_pct_spot": 0.13397
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2019-04-04",
-      "exit_date": "2019-04-26",
-      "entry": 1.98,
-      "exit": 3.2897,
-      "max_loss": 1.98,
-      "pnl": 1.3097,
-      "r_mult": 0.6614,
-      "reason": "time",
-      "confidence": 62.1,
-      "direction": "bear",
-      "entry_pct_spot": 0.11091
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2019-05-07",
-      "exit_date": "2019-05-17",
-      "entry": 1.69,
-      "exit": 3.4489,
-      "max_loss": 1.69,
-      "pnl": 1.7589,
-      "r_mult": 1.0407,
-      "reason": "target",
-      "confidence": 69.5,
-      "direction": "bear",
-      "entry_pct_spot": 0.10261
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2019-05-20",
-      "exit_date": "2019-06-04",
-      "entry": 1.49,
-      "exit": 1.8266,
-      "max_loss": 1.49,
-      "pnl": 0.3366,
-      "r_mult": 0.2259,
-      "reason": "trail stop",
-      "confidence": 69.5,
-      "direction": "bear",
-      "entry_pct_spot": 0.10883
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2019-06-07",
-      "exit_date": "2019-06-17",
-      "entry": 1.55,
-      "exit": 0.7318,
-      "max_loss": 1.55,
-      "pnl": -0.8182,
-      "r_mult": -0.5279,
-      "reason": "invalidation",
-      "confidence": 63.5,
-      "direction": "bear",
-      "entry_pct_spot": 0.11369
     },
     {
       "strategy": "long_call",
@@ -389,20 +219,6 @@
       "entry_pct_spot": 0.06116
     },
     {
-      "strategy": "long_put",
-      "entry_date": "2019-09-24",
-      "exit_date": "2019-09-26",
-      "entry": 1.69,
-      "exit": 1.05,
-      "max_loss": 1.69,
-      "pnl": -0.64,
-      "r_mult": -0.3787,
-      "reason": "invalidation",
-      "confidence": 64.9,
-      "direction": "bear",
-      "entry_pct_spot": 0.11357
-    },
-    {
       "strategy": "long_call",
       "entry_date": "2019-11-25",
       "exit_date": "2019-12-16",
@@ -415,20 +231,6 @@
       "confidence": 60.9,
       "direction": "bull",
       "entry_pct_spot": 0.07938
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2020-03-26",
-      "exit_date": "2020-04-14",
-      "entry": 14.47,
-      "exit": 5.9947,
-      "max_loss": 14.47,
-      "pnl": -8.4753,
-      "r_mult": -0.5857,
-      "reason": "invalidation",
-      "confidence": 60.6,
-      "direction": "bear",
-      "entry_pct_spot": 0.41096
     },
     {
       "strategy": "long_call",
@@ -529,20 +331,6 @@
       "entry_pct_spot": 0.11742
     },
     {
-      "strategy": "long_put",
-      "entry_date": "2021-02-22",
-      "exit_date": "2021-03-08",
-      "entry": 33.78,
-      "exit": 71.9098,
-      "max_loss": 33.78,
-      "pnl": 38.1298,
-      "r_mult": 1.1288,
-      "reason": "target",
-      "confidence": 69.9,
-      "direction": "bear",
-      "entry_pct_spot": 0.14183
-    },
-    {
       "strategy": "long_call",
       "entry_date": "2021-04-13",
       "exit_date": "2021-04-27",
@@ -555,20 +343,6 @@
       "confidence": 63.6,
       "direction": "bull",
       "entry_pct_spot": 0.12105
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2021-05-13",
-      "exit_date": "2021-05-27",
-      "entry": 26.51,
-      "exit": 13.0008,
-      "max_loss": 26.51,
-      "pnl": -13.5092,
-      "r_mult": -0.5096,
-      "reason": "stop",
-      "confidence": 63.7,
-      "direction": "bear",
-      "entry_pct_spot": 0.13911
     },
     {
       "strategy": "long_call",
@@ -641,62 +415,6 @@
       "entry_pct_spot": 0.12537
     },
     {
-      "strategy": "long_put",
-      "entry_date": "2022-05-31",
-      "exit_date": "2022-06-24",
-      "entry": 54.78,
-      "exit": 49.7838,
-      "max_loss": 54.78,
-      "pnl": -4.9962,
-      "r_mult": -0.0912,
-      "reason": "time",
-      "confidence": 60.1,
-      "direction": "bear",
-      "entry_pct_spot": 0.21673
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2022-10-03",
-      "exit_date": "2022-10-27",
-      "entry": 32.16,
-      "exit": 40.0242,
-      "max_loss": 32.16,
-      "pnl": 7.8642,
-      "r_mult": 0.2445,
-      "reason": "trail stop",
-      "confidence": 62.5,
-      "direction": "bear",
-      "entry_pct_spot": 0.13267
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2022-11-08",
-      "exit_date": "2022-11-23",
-      "entry": 25.84,
-      "exit": 29.5474,
-      "max_loss": 25.84,
-      "pnl": 3.7074,
-      "r_mult": 0.1435,
-      "reason": "trail stop",
-      "confidence": 62.9,
-      "direction": "bear",
-      "entry_pct_spot": 0.13508
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2022-12-13",
-      "exit_date": "2022-12-22",
-      "entry": 25.34,
-      "exit": 51.7741,
-      "max_loss": 25.34,
-      "pnl": 26.4341,
-      "r_mult": 1.0432,
-      "reason": "target",
-      "confidence": 63.2,
-      "direction": "bear",
-      "entry_pct_spot": 0.15744
-    },
-    {
       "strategy": "long_call",
       "entry_date": "2023-07-05",
       "exit_date": "2023-07-20",
@@ -709,20 +427,6 @@
       "confidence": 62.9,
       "direction": "bull",
       "entry_pct_spot": 0.09215
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2023-08-07",
-      "exit_date": "2023-08-23",
-      "entry": 29.6,
-      "exit": 35.7491,
-      "max_loss": 29.6,
-      "pnl": 6.1491,
-      "r_mult": 0.2077,
-      "reason": "trail stop",
-      "confidence": 60.7,
-      "direction": "bear",
-      "entry_pct_spot": 0.11772
     },
     {
       "strategy": "long_call",
@@ -767,20 +471,6 @@
       "entry_pct_spot": 0.0949
     },
     {
-      "strategy": "long_put",
-      "entry_date": "2024-03-06",
-      "exit_date": "2024-04-01",
-      "entry": 18.79,
-      "exit": 15.5402,
-      "max_loss": 18.79,
-      "pnl": -3.2498,
-      "r_mult": -0.173,
-      "reason": "time",
-      "confidence": 62.4,
-      "direction": "bear",
-      "entry_pct_spot": 0.10643
-    },
-    {
       "strategy": "long_call",
       "entry_date": "2024-11-05",
       "exit_date": "2024-11-07",
@@ -793,34 +483,6 @@
       "confidence": 62.0,
       "direction": "bull",
       "entry_pct_spot": 0.1291
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2025-04-21",
-      "exit_date": "2025-04-25",
-      "entry": 61.76,
-      "exit": 34.003,
-      "max_loss": 61.76,
-      "pnl": -27.757,
-      "r_mult": -0.4494,
-      "reason": "invalidation",
-      "confidence": 66.9,
-      "direction": "bear",
-      "entry_pct_spot": 0.27147
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2025-06-05",
-      "exit_date": "2025-06-09",
-      "entry": 59.59,
-      "exit": 44.2408,
-      "max_loss": 59.59,
-      "pnl": -15.3492,
-      "r_mult": -0.2576,
-      "reason": "invalidation",
-      "confidence": 62.5,
-      "direction": "bear",
-      "entry_pct_spot": 0.20931
     },
     {
       "strategy": "long_call",
@@ -837,62 +499,6 @@
       "entry_pct_spot": 0.09422
     },
     {
-      "strategy": "long_put",
-      "entry_date": "2026-01-06",
-      "exit_date": "2026-01-30",
-      "entry": 44.48,
-      "exit": 36.5788,
-      "max_loss": 44.48,
-      "pnl": -7.9012,
-      "r_mult": -0.1776,
-      "reason": "time",
-      "confidence": 66.1,
-      "direction": "bear",
-      "entry_pct_spot": 0.10273
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2026-02-02",
-      "exit_date": "2026-02-27",
-      "entry": 39.37,
-      "exit": 44.0808,
-      "max_loss": 39.37,
-      "pnl": 4.7108,
-      "r_mult": 0.1197,
-      "reason": "time",
-      "confidence": 65.5,
-      "direction": "bear",
-      "entry_pct_spot": 0.09334
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2026-03-03",
-      "exit_date": "2026-03-27",
-      "entry": 29.96,
-      "exit": 48.4143,
-      "max_loss": 29.96,
-      "pnl": 18.4543,
-      "r_mult": 0.616,
-      "reason": "time",
-      "confidence": 68.6,
-      "direction": "bear",
-      "entry_pct_spot": 0.07634
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2026-04-02",
-      "exit_date": "2026-04-15",
-      "entry": 32.18,
-      "exit": 16.3297,
-      "max_loss": 32.18,
-      "pnl": -15.8503,
-      "r_mult": -0.4925,
-      "reason": "invalidation",
-      "confidence": 71.2,
-      "direction": "bear",
-      "entry_pct_spot": 0.08924
-    },
-    {
       "strategy": "long_call",
       "entry_date": "2026-04-17",
       "exit_date": "2026-04-23",
@@ -905,34 +511,6 @@
       "confidence": 60.6,
       "direction": "bull",
       "entry_pct_spot": 0.08262
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2026-06-10",
-      "exit_date": "2026-06-11",
-      "entry": 39.98,
-      "exit": 30.8167,
-      "max_loss": 39.98,
-      "pnl": -9.1633,
-      "r_mult": -0.2292,
-      "reason": "invalidation",
-      "confidence": 60.2,
-      "direction": "bear",
-      "entry_pct_spot": 0.10477
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2026-07-24",
-      "exit_date": "2026-08-13",
-      "entry": 51.03,
-      "exit": 24.7259,
-      "max_loss": 51.03,
-      "pnl": -26.3041,
-      "r_mult": -0.5155,
-      "reason": "stop",
-      "confidence": 62.0,
-      "direction": "bear",
-      "entry_pct_spot": 0.16302
     }
   ]
 }

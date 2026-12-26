@@ -4,11 +4,11 @@ Same triggers and data as the main backtest. One contract per trade. For long op
 
 | Rules | Trades | Win rate | Avg per trade | 90% range | Hit +50% | Hit +100% | Worst | 1 contract costs |
 |---|---|---|---|---|---|---|---|---|
-| Spreads picked by IV, +60% on long options (old rules) | 146 | 55% | +0.05R | -0.02 to +0.12 | 33% | 10% | -51% | $3,512 |
-| Buy 1 option, sell at +50% | 24 | 50% | +0.13R | -0.07 to +0.34 | 38% | 8% | -52% | $4,080 |
-| Buy 1 option, hold for +100%, stop -50% | 57 | 39% | +0.13R | -0.03 to +0.30 | 28% | 25% | -59% | $4,154 |
-| Buy 1 option, +50% alert then stop to +25%, target +100% (new default) | 60 | 45% | +0.15R | -0.00 to +0.30 | 27% | 23% | -59% | $4,139 |
-| New default with 0.50 delta (cheaper, more leverage) | 52 | 44% | +0.14R | -0.04 to +0.34 | 27% | 23% | -66% | $3,054 |
-| New default with no entry trigger required | 94 | 40% | +0.09R | -0.04 to +0.23 | 22% | 21% | -61% | $4,042 |
+| Spreads picked by IV, +60% on long options (old rules) | 87 | 60% | +0.11R | +0.01 to +0.21 | 33% | 8% | -51% | $2,648 |
+| Buy 1 option, sell at +50% | 12 | 58% | +0.22R | -0.08 to +0.53 | 50% | 8% | -51% | $3,112 |
+| Buy 1 option, hold for +100%, stop -50% | 31 | 42% | +0.21R | -0.04 to +0.48 | 32% | 32% | -58% | $3,626 |
+| Buy 1 option, +50% alert then stop to +25%, target +100% (new default) | 31 | 45% | +0.25R | -0.01 to +0.52 | 32% | 32% | -58% | $3,626 |
+| New default with 0.50 delta (cheaper, more leverage) | 28 | 46% | +0.21R | -0.07 to +0.55 | 29% | 29% | -66% | $2,724 |
+| New default with no entry trigger required | 50 | 44% | +0.20R | +0.01 to +0.42 | 30% | 30% | -61% | $3,351 |
 
 Option prices are modeled with Black-Scholes (see backtest.md for the limits).
