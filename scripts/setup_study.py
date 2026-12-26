@@ -84,9 +84,7 @@ def sim(d: pd.DataFrame, i: int, kind: str, dte: int = 45, hold_until_dte: int =
             exit_ret = ret
         if exit_ret is None and rem <= hold_until_dte:
             exit_ret = ret
-        if exit_ret is not None and hit50 is not None:
-            break
-        if exit_ret is not None and stopped:
+        if exit_ret is not None:
             break
     return {"entry": p0, "best": best, "hit50": hit50, "hit100": hit100,
             "exit_ret": exit_ret if exit_ret is not None else best, "stopped": stopped,
