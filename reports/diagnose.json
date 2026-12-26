@@ -1,0 +1,841 @@
+[
+  {
+    "date": "2026-06-29",
+    "spot": 411.84,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 400.0,
+    "expiry": "2026-08-14",
+    "cost": 4067,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.00, ADX 17); confidence 28",
+    "exit_date": "2026-07-17",
+    "exit_reason": "stop",
+    "pnl": -2349,
+    "pct": -58,
+    "peak_pct": 16
+  },
+  {
+    "date": "2026-06-30",
+    "spot": 420.6,
+    "triggers": [
+      "pullback_bounce",
+      "macd_cross_up",
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 410.0,
+    "expiry": "2026-08-14",
+    "cost": 3933,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.20, ADX 17); confidence 40",
+    "exit_date": "2026-07-02",
+    "exit_reason": "invalidation",
+    "pnl": -1333,
+    "pct": -34,
+    "peak_pct": 5
+  },
+  {
+    "date": "2026-07-01",
+    "spot": 425.3,
+    "triggers": [
+      "pullback_bounce",
+      "macd_cross_up"
+    ],
+    "strike": 415.0,
+    "expiry": "2026-08-14",
+    "cost": 3899,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.41, ADX 17); confidence 47",
+    "exit_date": "2026-07-02",
+    "exit_reason": "invalidation",
+    "pnl": -1490,
+    "pct": -38,
+    "peak_pct": -38
+  },
+  {
+    "date": "2026-07-06",
+    "spot": 419.77,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 410.0,
+    "expiry": "2026-08-21",
+    "cost": 4391,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.18, ADX 15); confidence 39",
+    "exit_date": "2026-07-07",
+    "exit_reason": "invalidation",
+    "pnl": -1124,
+    "pct": -26,
+    "peak_pct": -26
+  },
+  {
+    "date": "2026-07-07",
+    "spot": 402.9,
+    "triggers": [
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 390.0,
+    "expiry": "2026-08-21",
+    "cost": 4295,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.06, ADX 14); confidence 31",
+    "exit_date": "2026-07-20",
+    "exit_reason": "invalidation",
+    "pnl": -2504,
+    "pct": -58,
+    "peak_pct": 2
+  },
+  {
+    "date": "2026-07-09",
+    "spot": 406.55,
+    "triggers": [
+      "rsi_reclaim_50"
+    ],
+    "strike": 395.0,
+    "expiry": "2026-08-21",
+    "cost": 4144,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.05, ADX 13); confidence 30",
+    "exit_date": "2026-07-20",
+    "exit_reason": "invalidation",
+    "pnl": -2525,
+    "pct": -61,
+    "peak_pct": -2
+  },
+  {
+    "date": "2026-07-10",
+    "spot": 407.76,
+    "triggers": [
+      "rsi_reclaim_50"
+    ],
+    "strike": 395.0,
+    "expiry": "2026-08-21",
+    "cost": 4113,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.05, ADX 13); confidence 30",
+    "exit_date": "2026-07-20",
+    "exit_reason": "invalidation",
+    "pnl": -2494,
+    "pct": -61,
+    "peak_pct": -24
+  },
+  {
+    "date": "2026-08-07",
+    "spot": 328.58,
+    "triggers": [
+      "macd_cross_up"
+    ],
+    "strike": 320.0,
+    "expiry": "2026-09-18",
+    "cost": 3475,
+    "bot_alerts": false,
+    "blocked_by": "trend bear (score -0.70, ADX 31); confidence 58",
+    "exit_date": "2026-08-28",
+    "exit_reason": "time",
+    "pnl": 63,
+    "pct": 2,
+    "peak_pct": 40
+  },
+  {
+    "date": "2026-08-10",
+    "spot": 330.88,
+    "triggers": [
+      "macd_cross_up"
+    ],
+    "strike": 320.0,
+    "expiry": "2026-09-25",
+    "cost": 3747,
+    "bot_alerts": false,
+    "blocked_by": "trend bear (score -0.70, ADX 30); confidence 58",
+    "exit_date": "2026-09-04",
+    "exit_reason": "trail stop",
+    "pnl": 388,
+    "pct": 10,
+    "peak_pct": 59
+  },
+  {
+    "date": "2026-08-19",
+    "spot": 351.12,
+    "triggers": [
+      "rsi_reclaim_50"
+    ],
+    "strike": 340.0,
+    "expiry": "2026-10-02",
+    "cost": 3939,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.09, ADX 21); confidence 35",
+    "exit_date": "2026-09-11",
+    "exit_reason": "time",
+    "pnl": -364,
+    "pct": -9,
+    "peak_pct": 17
+  },
+  {
+    "date": "2026-08-20",
+    "spot": 345.13,
+    "triggers": [
+      "rsi_reclaim_50"
+    ],
+    "strike": 335.0,
+    "expiry": "2026-10-02",
+    "cost": 2978,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.08, ADX 20); confidence 36",
+    "exit_date": "2026-09-04",
+    "exit_reason": "trail stop",
+    "pnl": 429,
+    "pct": 14,
+    "peak_pct": 67
+  },
+  {
+    "date": "2026-08-21",
+    "spot": 362.86,
+    "triggers": [
+      "breakout"
+    ],
+    "strike": 355.0,
+    "expiry": "2026-10-02",
+    "cost": 3034,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.16, ADX 20); confidence 35",
+    "exit_date": "2026-09-11",
+    "exit_reason": "time",
+    "pnl": -386,
+    "pct": -13,
+    "peak_pct": 19
+  },
+  {
+    "date": "2026-08-27",
+    "spot": 354.81,
+    "triggers": [
+      "rsi_reclaim_50"
+    ],
+    "strike": 345.0,
+    "expiry": "2026-10-09",
+    "cost": 3119,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.16, ADX 20); confidence 34",
+    "exit_date": "2026-09-18",
+    "exit_reason": "time",
+    "pnl": 0,
+    "pct": 0,
+    "peak_pct": 44
+  },
+  {
+    "date": "2026-08-28",
+    "spot": 348.75,
+    "triggers": [
+      "rsi_reclaim_50"
+    ],
+    "strike": 340.0,
+    "expiry": "2026-10-09",
+    "cost": 3014,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.16, ADX 20); confidence 38",
+    "exit_date": "2026-09-04",
+    "exit_reason": "trail stop",
+    "pnl": 370,
+    "pct": 12,
+    "peak_pct": 60
+  },
+  {
+    "date": "2026-08-31",
+    "spot": 367.95,
+    "triggers": [
+      "pullback_bounce",
+      "breakout",
+      "sma50_reclaim"
+    ],
+    "strike": 360.0,
+    "expiry": "2026-10-16",
+    "cost": 3337,
+    "bot_alerts": false,
+    "blocked_by": "confidence 47",
+    "exit_date": "2026-09-01",
+    "exit_reason": "invalidation",
+    "pnl": -723,
+    "pct": -22,
+    "peak_pct": -22
+  },
+  {
+    "date": "2026-09-01",
+    "spot": 356.09,
+    "triggers": [
+      "sma50_reclaim"
+    ],
+    "strike": 345.0,
+    "expiry": "2026-10-16",
+    "cost": 3406,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.17, ADX 21); confidence 35",
+    "exit_date": "2026-09-25",
+    "exit_reason": "time",
+    "pnl": 148,
+    "pct": 4,
+    "peak_pct": 39
+  },
+  {
+    "date": "2026-09-03",
+    "spot": 376.37,
+    "triggers": [
+      "pullback_bounce",
+      "breakout",
+      "sma50_reclaim"
+    ],
+    "strike": 365.0,
+    "expiry": "2026-10-16",
+    "cost": 3574,
+    "bot_alerts": false,
+    "blocked_by": "confidence 49",
+    "exit_date": "2026-09-04",
+    "exit_reason": "invalidation",
+    "pnl": -1152,
+    "pct": -32,
+    "peak_pct": -32
+  },
+  {
+    "date": "2026-09-04",
+    "spot": 354.08,
+    "triggers": [
+      "sma50_reclaim"
+    ],
+    "strike": 345.0,
+    "expiry": "2026-10-16",
+    "cost": 3405,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.18, ADX 23); confidence 35",
+    "exit_date": "2026-09-25",
+    "exit_reason": "time",
+    "pnl": 149,
+    "pct": 4,
+    "peak_pct": 25
+  },
+  {
+    "date": "2026-09-08",
+    "spot": 368.16,
+    "triggers": [
+      "pullback_bounce",
+      "sma50_reclaim"
+    ],
+    "strike": 360.0,
+    "expiry": "2026-10-23",
+    "cost": 3617,
+    "bot_alerts": false,
+    "blocked_by": "confidence 49",
+    "exit_date": "2026-09-15",
+    "exit_reason": "invalidation",
+    "pnl": -997,
+    "pct": -28,
+    "peak_pct": -3
+  },
+  {
+    "date": "2026-09-09",
+    "spot": 367.81,
+    "triggers": [
+      "sma50_reclaim"
+    ],
+    "strike": 360.0,
+    "expiry": "2026-10-23",
+    "cost": 3558,
+    "bot_alerts": false,
+    "blocked_by": "confidence 50",
+    "exit_date": "2026-09-15",
+    "exit_reason": "invalidation",
+    "pnl": -938,
+    "pct": -26,
+    "peak_pct": -9
+  },
+  {
+    "date": "2026-09-16",
+    "spot": 358.08,
+    "triggers": [
+      "pullback_bounce"
+    ],
+    "strike": 350.0,
+    "expiry": "2026-10-30",
+    "cost": 3449,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.25, ADX 21); confidence 38",
+    "exit_date": "2026-10-09",
+    "exit_reason": "time",
+    "pnl": 300,
+    "pct": 9,
+    "peak_pct": 27
+  },
+  {
+    "date": "2026-09-17",
+    "spot": 366.2,
+    "triggers": [
+      "pullback_bounce",
+      "macd_cross_up"
+    ],
+    "strike": 355.0,
+    "expiry": "2026-10-30",
+    "cost": 3582,
+    "bot_alerts": false,
+    "blocked_by": "confidence 47",
+    "exit_date": "2026-10-09",
+    "exit_reason": "time",
+    "pnl": -214,
+    "pct": -6,
+    "peak_pct": 14
+  },
+  {
+    "date": "2026-09-18",
+    "spot": 364.27,
+    "triggers": [
+      "macd_cross_up"
+    ],
+    "strike": 355.0,
+    "expiry": "2026-10-30",
+    "cost": 3413,
+    "bot_alerts": false,
+    "blocked_by": "confidence 47",
+    "exit_date": "2026-10-09",
+    "exit_reason": "time",
+    "pnl": -45,
+    "pct": -1,
+    "peak_pct": 19
+  },
+  {
+    "date": "2026-10-02",
+    "spot": 370.59,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50"
+    ],
+    "strike": 360.0,
+    "expiry": "2026-11-13",
+    "cost": 3100,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.21, ADX 18); confidence 39",
+    "exit_date": "2026-10-16",
+    "exit_reason": "invalidation",
+    "pnl": -1811,
+    "pct": -58,
+    "peak_pct": 11
+  },
+  {
+    "date": "2026-10-05",
+    "spot": 378.73,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50"
+    ],
+    "strike": 370.0,
+    "expiry": "2026-11-20",
+    "cost": 2995,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.21, ADX 18); confidence 42",
+    "exit_date": "2026-10-15",
+    "exit_reason": "invalidation",
+    "pnl": -1290,
+    "pct": -43,
+    "peak_pct": 1
+  },
+  {
+    "date": "2026-10-06",
+    "spot": 380.68,
+    "triggers": [
+      "pullback_bounce",
+      "macd_cross_up"
+    ],
+    "strike": 370.0,
+    "expiry": "2026-11-20",
+    "cost": 2997,
+    "bot_alerts": false,
+    "blocked_by": "confidence 52",
+    "exit_date": "2026-10-15",
+    "exit_reason": "invalidation",
+    "pnl": -1292,
+    "pct": -43,
+    "peak_pct": 1
+  },
+  {
+    "date": "2026-10-07",
+    "spot": 377.81,
+    "triggers": [
+      "macd_cross_up"
+    ],
+    "strike": 370.0,
+    "expiry": "2026-11-20",
+    "cost": 2797,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.43, ADX 18); confidence 52",
+    "exit_date": "2026-10-15",
+    "exit_reason": "invalidation",
+    "pnl": -1092,
+    "pct": -39,
+    "peak_pct": 8
+  },
+  {
+    "date": "2026-10-09",
+    "spot": 382.7,
+    "triggers": [
+      "pullback_bounce"
+    ],
+    "strike": 375.0,
+    "expiry": "2026-11-20",
+    "cost": 2784,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.41, ADX 17); confidence 50",
+    "exit_date": "2026-10-15",
+    "exit_reason": "invalidation",
+    "pnl": -1281,
+    "pct": -46,
+    "peak_pct": -15
+  },
+  {
+    "date": "2026-10-19",
+    "spot": 368.06,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 360.0,
+    "expiry": "2026-12-04",
+    "cost": 2542,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.32, ADX 13); confidence 56",
+    "exit_date": "2026-10-27",
+    "exit_reason": "target",
+    "pnl": 2837,
+    "pct": 112,
+    "peak_pct": 112
+  },
+  {
+    "date": "2026-10-20",
+    "spot": 373.71,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 365.0,
+    "expiry": "2026-12-04",
+    "cost": 2594,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.15, ADX 13); confidence 46",
+    "exit_date": "2026-11-04",
+    "exit_reason": "trail stop",
+    "pnl": 503,
+    "pct": 19,
+    "peak_pct": 92
+  },
+  {
+    "date": "2026-10-21",
+    "spot": 386.47,
+    "triggers": [
+      "pullback_bounce",
+      "macd_cross_up"
+    ],
+    "strike": 380.0,
+    "expiry": "2026-12-04",
+    "cost": 2593,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.32, ADX 13); confidence 54",
+    "exit_date": "2026-10-22",
+    "exit_reason": "invalidation",
+    "pnl": -659,
+    "pct": -25,
+    "peak_pct": -25
+  },
+  {
+    "date": "2026-10-22",
+    "spot": 374.58,
+    "triggers": [
+      "macd_cross_up"
+    ],
+    "strike": 365.0,
+    "expiry": "2026-12-04",
+    "cost": 2722,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.31, ADX 13); confidence 50",
+    "exit_date": "2026-11-04",
+    "exit_reason": "trail stop",
+    "pnl": 375,
+    "pct": 14,
+    "peak_pct": 83
+  },
+  {
+    "date": "2026-10-26",
+    "spot": 391.62,
+    "triggers": [
+      "pullback_bounce",
+      "breakout",
+      "macd_cross_up"
+    ],
+    "strike": 385.0,
+    "expiry": "2026-12-11",
+    "cost": 2779,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.30, ADX 12); confidence 52",
+    "exit_date": "2026-11-05",
+    "exit_reason": "invalidation",
+    "pnl": -1766,
+    "pct": -64,
+    "peak_pct": 36
+  },
+  {
+    "date": "2026-10-27",
+    "spot": 407.46,
+    "triggers": [
+      "pullback_bounce",
+      "macd_cross_up"
+    ],
+    "strike": 400.0,
+    "expiry": "2026-12-11",
+    "cost": 2942,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.32, ADX 14); confidence 49",
+    "exit_date": "2026-11-05",
+    "exit_reason": "invalidation",
+    "pnl": -2241,
+    "pct": -76,
+    "peak_pct": -8
+  },
+  {
+    "date": "2026-11-09",
+    "spot": 378.05,
+    "triggers": [
+      "sma50_reclaim"
+    ],
+    "strike": 370.0,
+    "expiry": "2026-12-25",
+    "cost": 3701,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.40, ADX 16); confidence 43",
+    "exit_date": "2026-11-20",
+    "exit_reason": "invalidation",
+    "pnl": -1963,
+    "pct": -53,
+    "peak_pct": 29
+  },
+  {
+    "date": "2026-11-10",
+    "spot": 379.78,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 370.0,
+    "expiry": "2026-12-25",
+    "cost": 3769,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.39, ADX 16); confidence 43",
+    "exit_date": "2026-11-20",
+    "exit_reason": "invalidation",
+    "pnl": -2031,
+    "pct": -54,
+    "peak_pct": 27
+  },
+  {
+    "date": "2026-11-11",
+    "spot": 390.84,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50"
+    ],
+    "strike": 380.0,
+    "expiry": "2026-12-25",
+    "cost": 3895,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.18, ADX 15); confidence 39",
+    "exit_date": "2026-11-19",
+    "exit_reason": "invalidation",
+    "pnl": -1400,
+    "pct": -36,
+    "peak_pct": 8
+  },
+  {
+    "date": "2026-11-12",
+    "spot": 397.45,
+    "triggers": [
+      "pullback_bounce"
+    ],
+    "strike": 385.0,
+    "expiry": "2026-12-25",
+    "cost": 3979,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.17, ADX 14); confidence 35",
+    "exit_date": "2026-11-16",
+    "exit_reason": "invalidation",
+    "pnl": -1254,
+    "pct": -32,
+    "peak_pct": -13
+  },
+  {
+    "date": "2026-11-18",
+    "spot": 383.72,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50"
+    ],
+    "strike": 375.0,
+    "expiry": "2027-01-01",
+    "cost": 3612,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.00, ADX 12); confidence 28",
+    "exit_date": "2026-11-20",
+    "exit_reason": "invalidation",
+    "pnl": -1788,
+    "pct": -49,
+    "peak_pct": -17
+  },
+  {
+    "date": "2026-11-19",
+    "spot": 374.41,
+    "triggers": [
+      "rsi_reclaim_50"
+    ],
+    "strike": 365.0,
+    "expiry": "2027-01-01",
+    "cost": 3531,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.31, ADX 11); confidence 40",
+    "exit_date": "2026-11-20",
+    "exit_reason": "invalidation",
+    "pnl": -1360,
+    "pct": -39,
+    "peak_pct": -39
+  },
+  {
+    "date": "2026-11-23",
+    "spot": 385.46,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 375.0,
+    "expiry": "2027-01-08",
+    "cost": 4448,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.14, ADX 11); confidence 37",
+    "exit_date": "2026-12-04",
+    "exit_reason": "trail stop",
+    "pnl": 779,
+    "pct": 18,
+    "peak_pct": 51
+  },
+  {
+    "date": "2026-11-24",
+    "spot": 384.68,
+    "triggers": [
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 375.0,
+    "expiry": "2027-01-08",
+    "cost": 4280,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score -0.13, ADX 11); confidence 33",
+    "exit_date": "2026-12-04",
+    "exit_reason": "trail stop",
+    "pnl": 947,
+    "pct": 22,
+    "peak_pct": 57
+  },
+  {
+    "date": "2026-11-27",
+    "spot": 400.0,
+    "triggers": [
+      "pullback_bounce",
+      "macd_cross_up"
+    ],
+    "strike": 390.0,
+    "expiry": "2027-01-08",
+    "cost": 4404,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.13, ADX 11); confidence 33",
+    "exit_date": "2026-12-07",
+    "exit_reason": "invalidation",
+    "pnl": -2184,
+    "pct": -50,
+    "peak_pct": 31
+  },
+  {
+    "date": "2026-11-30",
+    "spot": 413.73,
+    "triggers": [
+      "pullback_bounce",
+      "macd_cross_up"
+    ],
+    "strike": 400.0,
+    "expiry": "2027-01-15",
+    "cost": 4929,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.25, ADX 11); confidence 39",
+    "exit_date": "2026-12-07",
+    "exit_reason": "invalidation",
+    "pnl": -2734,
+    "pct": -55,
+    "peak_pct": 11
+  },
+  {
+    "date": "2026-12-18",
+    "spot": 393.33,
+    "triggers": [
+      "pullback_bounce",
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 380.0,
+    "expiry": "2027-01-29",
+    "cost": 4632,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.22, ADX 14); confidence 37",
+    "exit_date": "2026-12-24",
+    "exit_reason": "still open",
+    "pnl": -830,
+    "pct": -18,
+    "peak_pct": -11
+  },
+  {
+    "date": "2026-12-21",
+    "spot": 391.54,
+    "triggers": [
+      "macd_cross_up",
+      "rsi_reclaim_50",
+      "sma50_reclaim"
+    ],
+    "strike": 380.0,
+    "expiry": "2027-02-05",
+    "cost": 4508,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.38, ADX 14); confidence 43",
+    "exit_date": "2026-12-24",
+    "exit_reason": "still open",
+    "pnl": -419,
+    "pct": -9,
+    "peak_pct": -8
+  },
+  {
+    "date": "2026-12-22",
+    "spot": 392.16,
+    "triggers": [
+      "pullback_bounce",
+      "macd_cross_up"
+    ],
+    "strike": 380.0,
+    "expiry": "2027-02-05",
+    "cost": 4142,
+    "bot_alerts": false,
+    "blocked_by": "trend neutral (score +0.52, ADX 13); confidence 48",
+    "exit_date": "2026-12-24",
+    "exit_reason": "still open",
+    "pnl": -53,
+    "pct": -1,
+    "peak_pct": 1
+  }
+]
