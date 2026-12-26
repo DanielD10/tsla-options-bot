@@ -1,172 +1,172 @@
 {
   "overall": {
-    "trades": 147,
-    "win_rate": 0.5170068027210885,
-    "avg_win_R": 0.4258868421052631,
-    "avg_loss_R": -0.35204225352112684,
-    "expectancy_R": 0.05015238095238095,
+    "trades": 146,
+    "win_rate": 0.5547945205479452,
+    "avg_win_R": 0.3572086419753086,
+    "avg_loss_R": -0.33417692307692304,
+    "expectancy_R": 0.04939999999999999,
     "expectancy_R_90ci": [
-      -0.018051224489795924,
-      0.1199509183673469
+      -0.017255650684931505,
+      0.11889095890410958
     ],
-    "profit_factor": 1.2949549909981992,
-    "max_drawdown": -0.10676074577727214,
-    "cagr_at_2pct_risk": 0.01287586854743683,
-    "final_equity_multiple": 1.1494209834868707,
-    "avg_days_held": 12.45578231292517
+    "profit_factor": 1.332039684183873,
+    "max_drawdown": -0.08366820975118097,
+    "cagr_at_2pct_risk": 0.01267406427823925,
+    "final_equity_multiple": 1.1469306854545378,
+    "avg_days_held": 12.479452054794521
   },
   "first_part": {
-    "trades": 88,
-    "win_rate": 0.5340909090909091,
-    "avg_win_R": 0.47821702127659577,
-    "avg_loss_R": -0.4021073170731707,
-    "expectancy_R": 0.0680659090909091,
+    "trades": 87,
+    "win_rate": 0.5632183908045977,
+    "avg_win_R": 0.44903265306122453,
+    "avg_loss_R": -0.3617315789473684,
+    "expectancy_R": 0.0949057471264368,
     "expectancy_R_90ci": [
-      -0.03239448863636364,
-      0.1770289204545454
+      -0.0002044827586206772,
+      0.2036029885057471
     ],
-    "profit_factor": 1.3633176436335406,
-    "max_drawdown": -0.10676074577727214,
-    "cagr_at_2pct_risk": 0.01813605244139227,
-    "final_equity_multiple": 1.1204724764052814,
-    "avg_days_held": 12.875
+    "profit_factor": 1.6006780252877244,
+    "max_drawdown": -0.08366820975118097,
+    "cagr_at_2pct_risk": 0.025296217368644625,
+    "final_equity_multiple": 1.17273011781661,
+    "avg_days_held": 12.60919540229885
   },
   "second_part": {
     "trades": 59,
-    "win_rate": 0.4915254237288136,
-    "avg_win_R": 0.3410758620689655,
-    "avg_loss_R": -0.28362000000000004,
-    "expectancy_R": 0.02343389830508474,
+    "win_rate": 0.5423728813559322,
+    "avg_win_R": 0.216603125,
+    "avg_loss_R": -0.29539629629629627,
+    "expectancy_R": -0.017701694915254237,
     "expectancy_R_90ci": [
-      -0.0673763559322034,
-      0.11307228813559318
+      -0.08985889830508474,
+      0.05398991525423727
     ],
-    "profit_factor": 1.16249441741297,
-    "max_drawdown": -0.049822894428427016,
-    "cagr_at_2pct_risk": 0.005651730432324031,
-    "final_equity_multiple": 1.0258359823120882,
-    "avg_days_held": 11.830508474576272
+    "profit_factor": 0.869052246197826,
+    "max_drawdown": -0.04255689189190759,
+    "cagr_at_2pct_risk": -0.004935644622501623,
+    "final_equity_multiple": 0.978000537404031,
+    "avg_days_held": 12.288135593220339
   },
-  "split": "2022-05-20",
+  "split": "2022-05-31",
   "by_strategy": {
     "bear_call_credit": {
-      "trades": 33,
-      "win_rate": 0.45454545454545453,
-      "avg_win_R": 0.09898666666666665,
-      "avg_loss_R": -0.2110333333333333,
-      "expectancy_R": -0.0701151515151515,
+      "trades": 40,
+      "win_rate": 0.525,
+      "avg_win_R": 0.10438095238095237,
+      "avg_loss_R": -0.20704210526315792,
+      "expectancy_R": -0.043545,
       "expectancy_R_90ci": [
-        -0.1214198484848485,
-        -0.02428575757575759
+        -0.08926,
+        0.0008992500000000007
       ],
-      "profit_factor": 0.3908808508397831,
-      "max_drawdown": -0.04850504202601283,
-      "cagr_at_2pct_risk": -0.00435563050455301,
-      "final_equity_multiple": 0.9545552905687621,
-      "avg_days_held": 9.454545454545455
+      "profit_factor": 0.557222024505567,
+      "max_drawdown": -0.040312451432519145,
+      "cagr_at_2pct_risk": -0.0032874741593205137,
+      "final_equity_multiple": 0.9655232815592469,
+      "avg_days_held": 10.0
     },
     "bear_put_debit": {
-      "trades": 15,
-      "win_rate": 0.3333333333333333,
-      "avg_win_R": 0.78552,
-      "avg_loss_R": -0.49463000000000007,
-      "expectancy_R": -0.06791333333333335,
+      "trades": 14,
+      "win_rate": 0.2857142857142857,
+      "avg_win_R": 0.875575,
+      "avg_loss_R": -0.41247,
+      "expectancy_R": -0.04445714285714284,
       "expectancy_R_90ci": [
-        -0.32155566666666663,
-        0.1978683333333333
+        -0.2957242857142857,
+        0.2515128571428571
       ],
-      "profit_factor": 0.7940480763398903,
-      "max_drawdown": -0.05939847419671784,
-      "cagr_at_2pct_risk": -0.0021275845549105776,
-      "final_equity_multiple": 0.9787039487084794,
-      "avg_days_held": 10.933333333333334
-    },
-    "bull_call_debit": {
-      "trades": 16,
-      "win_rate": 0.4375,
-      "avg_win_R": 0.6418285714285714,
-      "avg_loss_R": -0.5324444444444445,
-      "expectancy_R": -0.01870000000000005,
-      "expectancy_R_90ci": [
-        -0.29575656249999993,
-        0.269173125
-      ],
-      "profit_factor": 0.9375626043405675,
-      "max_drawdown": -0.057040029197627046,
-      "cagr_at_2pct_risk": -0.0007091151777302018,
-      "final_equity_multiple": 0.9925590648700242,
-      "avg_days_held": 14.75
-    },
-    "bull_put_credit": {
-      "trades": 31,
-      "win_rate": 0.6451612903225806,
-      "avg_win_R": 0.18139999999999998,
-      "avg_loss_R": -0.25577272727272726,
-      "expectancy_R": 0.026274193548387097,
-      "expectancy_R_90ci": [
-        -0.05069225806451614,
-        0.09453758064516128
-      ],
-      "profit_factor": 1.2894970677092588,
-      "max_drawdown": -0.023557620650293896,
-      "cagr_at_2pct_risk": 0.0017041098015311285,
-      "final_equity_multiple": 1.016067405935875,
-      "avg_days_held": 13.548387096774194
-    },
-    "iron_condor": {
-      "trades": 11,
-      "win_rate": 0.7272727272727273,
-      "avg_win_R": 0.1030625,
-      "avg_loss_R": -0.06333333333333334,
-      "expectancy_R": 0.057681818181818174,
-      "expectancy_R_90ci": [
-        0.012934090909090907,
-        0.10362000000000002
-      ],
-      "profit_factor": 4.339473684210526,
-      "max_drawdown": -0.0019499999999999652,
-      "cagr_at_2pct_risk": 0.0012167618158849258,
-      "final_equity_multiple": 1.0127438072685728,
-      "avg_days_held": 17.454545454545453
-    },
-    "long_call": {
-      "trades": 25,
-      "win_rate": 0.56,
-      "avg_win_R": 0.9654357142857143,
-      "avg_loss_R": -0.4659545454545455,
-      "expectancy_R": 0.33562400000000003,
-      "expectancy_R_90ci": [
-        0.0667382,
-        0.6245112
-      ],
-      "profit_factor": 2.637030533606477,
-      "max_drawdown": -0.030663212477314846,
-      "cagr_at_2pct_risk": 0.01698879411917198,
-      "final_equity_multiple": 1.1779780611858721,
+      "profit_factor": 0.8491041772734987,
+      "max_drawdown": -0.03948130673648424,
+      "cagr_at_2pct_risk": -0.0013288930945096755,
+      "final_equity_multiple": 0.9866464627047148,
       "avg_days_held": 12.0
     },
-    "long_put": {
-      "trades": 16,
-      "win_rate": 0.4375,
-      "avg_win_R": 0.6419428571428571,
-      "avg_loss_R": -0.3699,
-      "expectancy_R": 0.07278125,
+    "bull_call_debit": {
+      "trades": 17,
+      "win_rate": 0.5882352941176471,
+      "avg_win_R": 1.0353800000000002,
+      "avg_loss_R": -0.6045142857142858,
+      "expectancy_R": 0.360129411764706,
       "expectancy_R_90ci": [
-        -0.14606625,
-        0.29884281249999994
+        0.019931764705882354,
+        0.6871426470588236
       ],
-      "profit_factor": 1.3497942386831276,
-      "max_drawdown": -0.02299966925974395,
-      "cagr_at_2pct_risk": 0.003133130479426427,
-      "final_equity_multiple": 1.0226123024725633,
-      "avg_days_held": 12.9375
+      "profit_factor": 2.44678135929672,
+      "max_drawdown": -0.05059305864424197,
+      "cagr_at_2pct_risk": 0.016074030866707556,
+      "final_equity_multiple": 1.127017476837087,
+      "avg_days_held": 12.941176470588236
+    },
+    "bull_put_credit": {
+      "trades": 40,
+      "win_rate": 0.6,
+      "avg_win_R": 0.17160416666666664,
+      "avg_loss_R": -0.29931875,
+      "expectancy_R": -0.016765,
+      "expectancy_R_90ci": [
+        -0.087506125,
+        0.04634537499999999
+      ],
+      "profit_factor": 0.8599736902549537,
+      "max_drawdown": -0.03923707244364193,
+      "cagr_at_2pct_risk": -0.001318463211081311,
+      "final_equity_multiple": 0.9861516128340612,
+      "avg_days_held": 12.9
+    },
+    "iron_condor": {
+      "trades": 14,
+      "win_rate": 0.8571428571428571,
+      "avg_win_R": 0.093825,
+      "avg_loss_R": -0.0546,
+      "expectancy_R": 0.07262142857142857,
+      "expectancy_R_90ci": [
+        0.04140392857142857,
+        0.09967142857142856
+      ],
+      "profit_factor": 10.31043956043956,
+      "max_drawdown": -0.0019500000000000862,
+      "cagr_at_2pct_risk": 0.001954007171690586,
+      "final_equity_multiple": 1.0205147881884695,
+      "avg_days_held": 16.571428571428573
+    },
+    "long_call": {
+      "trades": 12,
+      "win_rate": 0.5,
+      "avg_win_R": 0.8717833333333335,
+      "avg_loss_R": -0.43694999999999995,
+      "expectancy_R": 0.2174166666666667,
+      "expectancy_R_90ci": [
+        -0.17004375,
+        0.6665583333333333
+      ],
+      "profit_factor": 1.9951558149292448,
+      "max_drawdown": -0.01733228532800002,
+      "cagr_at_2pct_risk": 0.005179118034043695,
+      "final_equity_multiple": 1.05151091644317,
+      "avg_days_held": 13.166666666666666
+    },
+    "long_put": {
+      "trades": 9,
+      "win_rate": 0.4444444444444444,
+      "avg_win_R": 0.602675,
+      "avg_loss_R": -0.38228,
+      "expectancy_R": 0.055477777777777765,
+      "expectancy_R_90ci": [
+        -0.22059333333333334,
+        0.3577483333333333
+      ],
+      "profit_factor": 1.2612221408391755,
+      "max_drawdown": -0.02067102096200698,
+      "cagr_at_2pct_risk": 0.0013620243497507456,
+      "final_equity_multiple": 1.0094979244586222,
+      "avg_days_held": 14.222222222222221
     }
   },
   "random_direction_baseline": {
     "seeds": 20,
-    "expectancy_R_mean": 0.011618973071117833,
-    "win_rate_mean": 0.49798000023046846,
-    "share_of_seeds_beating_signal": 0.15
+    "expectancy_R_mean": -0.002550964998621965,
+    "win_rate_mean": 0.5326299047862025,
+    "share_of_seeds_beating_signal": 0.0
   },
   "buy_and_hold_return": 26.975354795660927,
   "period": [
@@ -184,7 +184,7 @@
       "pnl": 0.0245,
       "r_mult": 0.0558,
       "reason": "target",
-      "confidence": 77.0,
+      "confidence": 81.6,
       "direction": "bear"
     },
     {
@@ -197,7 +197,7 @@
       "pnl": 0.044,
       "r_mult": 0.1049,
       "reason": "target",
-      "confidence": 75.7,
+      "confidence": 79.3,
       "direction": "bear"
     },
     {
@@ -227,42 +227,42 @@
       "direction": "bull"
     },
     {
-      "strategy": "bull_call_debit",
+      "strategy": "bull_put_credit",
       "entry_date": "2016-04-01",
-      "exit_date": "2016-04-22",
-      "entry": 0.59,
-      "exit": 0.9105,
-      "max_loss": 0.59,
-      "pnl": 0.3205,
-      "r_mult": 0.5433,
-      "reason": "time",
-      "confidence": 63.5,
+      "exit_date": "2016-04-06",
+      "entry": 0.23,
+      "exit": 0.1062,
+      "max_loss": 0.77,
+      "pnl": 0.1238,
+      "r_mult": 0.1608,
+      "reason": "target",
+      "confidence": 70.1,
       "direction": "bull"
     },
     {
       "strategy": "bear_put_debit",
-      "entry_date": "2016-05-05",
-      "exit_date": "2016-05-20",
-      "entry": 0.64,
-      "exit": 0.3089,
-      "max_loss": 0.64,
-      "pnl": -0.3311,
-      "r_mult": -0.5173,
-      "reason": "invalidation",
-      "confidence": 65.2,
+      "entry_date": "2016-05-04",
+      "exit_date": "2016-05-27",
+      "entry": 0.56,
+      "exit": 0.3576,
+      "max_loss": 0.56,
+      "pnl": -0.2024,
+      "r_mult": -0.3615,
+      "reason": "time",
+      "confidence": 68.0,
       "direction": "bear"
     },
     {
       "strategy": "iron_condor",
-      "entry_date": "2016-07-01",
-      "exit_date": "2016-07-21",
-      "entry": 0.25,
-      "exit": 0.0775,
-      "max_loss": 0.75,
-      "pnl": 0.1725,
-      "r_mult": 0.23,
-      "reason": "target",
-      "confidence": 61.8,
+      "entry_date": "2016-07-05",
+      "exit_date": "2016-07-22",
+      "entry": 0.11,
+      "exit": 0.0674,
+      "max_loss": 0.39,
+      "pnl": 0.0426,
+      "r_mult": 0.1092,
+      "reason": "time",
+      "confidence": 60.8,
       "direction": "neutral"
     },
     {
@@ -275,20 +275,20 @@
       "pnl": -0.4413,
       "r_mult": -0.4458,
       "reason": "invalidation",
-      "confidence": 70.6,
+      "confidence": 66.5,
       "direction": "bull"
     },
     {
       "strategy": "long_call",
-      "entry_date": "2017-02-09",
+      "entry_date": "2017-02-10",
       "exit_date": "2017-02-23",
-      "entry": 0.96,
+      "entry": 0.94,
       "exit": 0.5409,
-      "max_loss": 0.96,
-      "pnl": -0.4191,
-      "r_mult": -0.4366,
+      "max_loss": 0.94,
+      "pnl": -0.3991,
+      "r_mult": -0.4246,
       "reason": "invalidation",
-      "confidence": 61.6,
+      "confidence": 60.2,
       "direction": "bull"
     },
     {
@@ -301,7 +301,7 @@
       "pnl": -0.1622,
       "r_mult": -0.1931,
       "reason": "stop",
-      "confidence": 69.5,
+      "confidence": 68.1,
       "direction": "bear"
     },
     {
@@ -314,7 +314,7 @@
       "pnl": 0.046,
       "r_mult": 0.1151,
       "reason": "target",
-      "confidence": 75.7,
+      "confidence": 76.3,
       "direction": "bull"
     },
     {
@@ -327,7 +327,7 @@
       "pnl": 0.0842,
       "r_mult": 0.1079,
       "reason": "time",
-      "confidence": 66.5,
+      "confidence": 68.1,
       "direction": "bull"
     },
     {
@@ -340,7 +340,7 @@
       "pnl": -0.28,
       "r_mult": -0.3637,
       "reason": "invalidation",
-      "confidence": 76.5,
+      "confidence": 80.4,
       "direction": "bull"
     },
     {
@@ -353,7 +353,7 @@
       "pnl": 0.1379,
       "r_mult": 0.1791,
       "reason": "target",
-      "confidence": 72.8,
+      "confidence": 77.0,
       "direction": "bull"
     },
     {
@@ -370,42 +370,55 @@
       "direction": "bull"
     },
     {
-      "strategy": "bull_call_debit",
+      "strategy": "bull_put_credit",
       "entry_date": "2017-06-07",
-      "exit_date": "2017-06-30",
-      "entry": 0.69,
-      "exit": 0.5008,
-      "max_loss": 0.69,
-      "pnl": -0.1892,
-      "r_mult": -0.2743,
-      "reason": "time",
-      "confidence": 73.3,
+      "exit_date": "2017-06-20",
+      "entry": 0.13,
+      "exit": 0.0681,
+      "max_loss": 0.87,
+      "pnl": 0.0619,
+      "r_mult": 0.0712,
+      "reason": "target",
+      "confidence": 75.6,
+      "direction": "bull"
+    },
+    {
+      "strategy": "bull_put_credit",
+      "entry_date": "2017-06-28",
+      "exit_date": "2017-07-05",
+      "entry": 0.21,
+      "exit": 0.6548,
+      "max_loss": 0.79,
+      "pnl": -0.4448,
+      "r_mult": -0.5631,
+      "reason": "invalidation",
+      "confidence": 71.9,
       "direction": "bull"
     },
     {
       "strategy": "bear_call_credit",
-      "entry_date": "2017-07-05",
-      "exit_date": "2017-07-21",
+      "entry_date": "2017-07-06",
+      "exit_date": "2017-07-24",
       "entry": 0.15,
-      "exit": 0.1342,
+      "exit": 0.3714,
       "max_loss": 0.85,
-      "pnl": 0.0158,
-      "r_mult": 0.0186,
-      "reason": "time",
+      "pnl": -0.2214,
+      "r_mult": -0.2604,
+      "reason": "stop",
       "confidence": 74.5,
       "direction": "bear"
     },
     {
       "strategy": "bull_put_credit",
-      "entry_date": "2017-07-24",
+      "entry_date": "2017-07-26",
       "exit_date": "2017-08-08",
-      "entry": 0.26,
+      "entry": 0.24,
       "exit": 0.0966,
-      "max_loss": 0.74,
-      "pnl": 0.1634,
-      "r_mult": 0.2208,
+      "max_loss": 0.76,
+      "pnl": 0.1434,
+      "r_mult": 0.1887,
       "reason": "target",
-      "confidence": 68.1,
+      "confidence": 67.8,
       "direction": "bull"
     },
     {
@@ -423,15 +436,28 @@
     },
     {
       "strategy": "iron_condor",
-      "entry_date": "2017-09-22",
-      "exit_date": "2017-10-12",
+      "entry_date": "2017-09-07",
+      "exit_date": "2017-09-29",
       "entry": 0.21,
-      "exit": 0.1025,
+      "exit": 0.1579,
       "max_loss": 0.79,
-      "pnl": 0.1075,
-      "r_mult": 0.136,
+      "pnl": 0.0521,
+      "r_mult": 0.0659,
+      "reason": "time",
+      "confidence": 70.2,
+      "direction": "neutral"
+    },
+    {
+      "strategy": "iron_condor",
+      "entry_date": "2017-10-04",
+      "exit_date": "2017-10-20",
+      "entry": 0.18,
+      "exit": 0.0996,
+      "max_loss": 0.82,
+      "pnl": 0.0804,
+      "r_mult": 0.0981,
       "reason": "target",
-      "confidence": 69.6,
+      "confidence": 73.4,
       "direction": "neutral"
     },
     {
@@ -448,42 +474,29 @@
       "direction": "bear"
     },
     {
-      "strategy": "bull_call_debit",
+      "strategy": "bull_put_credit",
       "entry_date": "2017-12-11",
-      "exit_date": "2017-12-26",
-      "entry": 0.66,
-      "exit": 0.2732,
-      "max_loss": 0.66,
-      "pnl": -0.3868,
-      "r_mult": -0.586,
-      "reason": "invalidation",
-      "confidence": 76.7,
+      "exit_date": "2017-12-29",
+      "entry": 0.22,
+      "exit": 0.3618,
+      "max_loss": 0.78,
+      "pnl": -0.1418,
+      "r_mult": -0.1818,
+      "reason": "time",
+      "confidence": 78.2,
       "direction": "bull"
     },
     {
-      "strategy": "bear_put_debit",
-      "entry_date": "2017-12-27",
-      "exit_date": "2018-01-08",
-      "entry": 0.62,
-      "exit": 0.1809,
-      "max_loss": 0.62,
-      "pnl": -0.4391,
-      "r_mult": -0.7082,
-      "reason": "invalidation",
-      "confidence": 65.9,
-      "direction": "bear"
-    },
-    {
-      "strategy": "bull_call_debit",
+      "strategy": "bull_put_credit",
       "entry_date": "2018-01-26",
       "exit_date": "2018-02-08",
-      "entry": 0.65,
-      "exit": 0.1638,
-      "max_loss": 0.65,
-      "pnl": -0.4862,
-      "r_mult": -0.7481,
+      "entry": 0.24,
+      "exit": 0.5439,
+      "max_loss": 0.76,
+      "pnl": -0.3039,
+      "r_mult": -0.3998,
       "reason": "invalidation",
-      "confidence": 70.2,
+      "confidence": 70.4,
       "direction": "bull"
     },
     {
@@ -548,7 +561,7 @@
       "pnl": 0.1405,
       "r_mult": 0.1874,
       "reason": "target",
-      "confidence": 62.7,
+      "confidence": 69.9,
       "direction": "bull"
     },
     {
@@ -561,7 +574,7 @@
       "pnl": 0.0422,
       "r_mult": 0.1029,
       "reason": "target",
-      "confidence": 74.0,
+      "confidence": 76.0,
       "direction": "bear"
     },
     {
@@ -591,42 +604,29 @@
       "direction": "bear"
     },
     {
-      "strategy": "bear_put_debit",
+      "strategy": "bear_call_credit",
       "entry_date": "2018-09-07",
       "exit_date": "2018-09-10",
-      "entry": 1.01,
-      "exit": 0.5911,
-      "max_loss": 1.01,
-      "pnl": -0.4189,
-      "r_mult": -0.4148,
-      "reason": "invalidation",
-      "confidence": 69.1,
-      "direction": "bear"
-    },
-    {
-      "strategy": "bear_put_debit",
-      "entry_date": "2018-09-17",
-      "exit_date": "2018-09-26",
-      "entry": 1.46,
-      "exit": 0.9866,
-      "max_loss": 1.46,
-      "pnl": -0.4734,
-      "r_mult": -0.3242,
-      "reason": "invalidation",
-      "confidence": 69.2,
+      "entry": 0.16,
+      "exit": 0.3351,
+      "max_loss": 0.84,
+      "pnl": -0.1751,
+      "r_mult": -0.2084,
+      "reason": "stop",
+      "confidence": 70.0,
       "direction": "bear"
     },
     {
       "strategy": "bear_call_credit",
-      "entry_date": "2018-09-28",
-      "exit_date": "2018-10-01",
+      "entry_date": "2018-09-17",
+      "exit_date": "2018-10-05",
       "entry": 0.16,
-      "exit": 0.4402,
+      "exit": 0.1004,
       "max_loss": 0.84,
-      "pnl": -0.2802,
-      "r_mult": -0.3336,
-      "reason": "stop",
-      "confidence": 71.0,
+      "pnl": 0.0596,
+      "r_mult": 0.071,
+      "reason": "time",
+      "confidence": 73.4,
       "direction": "bear"
     },
     {
@@ -656,81 +656,81 @@
       "direction": "bull"
     },
     {
-      "strategy": "long_call",
-      "entry_date": "2018-12-10",
-      "exit_date": "2018-12-19",
-      "entry": 2.57,
-      "exit": 1.2008,
-      "max_loss": 2.57,
-      "pnl": -1.3692,
-      "r_mult": -0.5328,
-      "reason": "invalidation",
-      "confidence": 68.5,
+      "strategy": "bull_call_debit",
+      "entry_date": "2018-12-03",
+      "exit_date": "2018-12-18",
+      "entry": 1.04,
+      "exit": 0.4706,
+      "max_loss": 1.04,
+      "pnl": -0.5694,
+      "r_mult": -0.5475,
+      "reason": "stop",
+      "confidence": 62.4,
       "direction": "bull"
     },
     {
       "strategy": "bear_put_debit",
-      "entry_date": "2018-12-31",
-      "exit_date": "2019-01-23",
-      "entry": 1.97,
-      "exit": 3.4147,
-      "max_loss": 1.97,
-      "pnl": 1.4447,
-      "r_mult": 0.7333,
-      "reason": "target",
-      "confidence": 62.4,
-      "direction": "bear"
-    },
-    {
-      "strategy": "long_put",
-      "entry_date": "2019-02-22",
-      "exit_date": "2019-02-27",
-      "entry": 2.05,
-      "exit": 1.3075,
-      "max_loss": 2.05,
-      "pnl": -0.7425,
-      "r_mult": -0.3622,
+      "entry_date": "2018-12-20",
+      "exit_date": "2018-12-28",
+      "entry": 1.53,
+      "exit": 1.0285,
+      "max_loss": 1.53,
+      "pnl": -0.5015,
+      "r_mult": -0.3278,
       "reason": "invalidation",
-      "confidence": 60.3,
+      "confidence": 62.9,
       "direction": "bear"
     },
     {
-      "strategy": "long_put",
+      "strategy": "bear_call_credit",
+      "entry_date": "2018-12-31",
+      "exit_date": "2019-01-18",
+      "entry": 0.16,
+      "exit": 0.081,
+      "max_loss": 0.84,
+      "pnl": 0.079,
+      "r_mult": 0.094,
+      "reason": "time",
+      "confidence": 63.1,
+      "direction": "bear"
+    },
+    {
+      "strategy": "bear_put_debit",
       "entry_date": "2019-03-05",
       "exit_date": "2019-03-11",
-      "entry": 2.41,
-      "exit": 1.7469,
-      "max_loss": 2.41,
-      "pnl": -0.6631,
-      "r_mult": -0.2751,
+      "entry": 0.92,
+      "exit": 0.6213,
+      "max_loss": 0.92,
+      "pnl": -0.2987,
+      "r_mult": -0.3247,
       "reason": "invalidation",
-      "confidence": 72.6,
+      "confidence": 75.4,
       "direction": "bear"
     },
     {
-      "strategy": "long_put",
+      "strategy": "bear_put_debit",
       "entry_date": "2019-03-15",
-      "exit_date": "2019-04-03",
-      "entry": 2.46,
-      "exit": 1.1777,
-      "max_loss": 2.46,
-      "pnl": -1.2823,
-      "r_mult": -0.5213,
-      "reason": "invalidation",
-      "confidence": 72.4,
+      "exit_date": "2019-04-01",
+      "entry": 0.94,
+      "exit": 0.4348,
+      "max_loss": 0.94,
+      "pnl": -0.5052,
+      "r_mult": -0.5375,
+      "reason": "stop",
+      "confidence": 78.1,
       "direction": "bear"
     },
     {
-      "strategy": "long_put",
+      "strategy": "bear_put_debit",
       "entry_date": "2019-04-04",
       "exit_date": "2019-04-26",
-      "entry": 1.98,
-      "exit": 3.2897,
-      "max_loss": 1.98,
-      "pnl": 1.3097,
-      "r_mult": 0.6614,
+      "entry": 1.07,
+      "exit": 2.1543,
+      "max_loss": 1.07,
+      "pnl": 1.0843,
+      "r_mult": 1.0134,
       "reason": "target",
-      "confidence": 62.7,
+      "confidence": 67.2,
       "direction": "bear"
     },
     {
@@ -743,20 +743,20 @@
       "pnl": 1.7589,
       "r_mult": 1.0407,
       "reason": "target",
-      "confidence": 69.9,
+      "confidence": 66.5,
       "direction": "bear"
     },
     {
-      "strategy": "long_put",
+      "strategy": "bear_put_debit",
       "entry_date": "2019-05-20",
       "exit_date": "2019-06-03",
-      "entry": 1.49,
-      "exit": 2.5564,
-      "max_loss": 1.49,
-      "pnl": 1.0664,
-      "r_mult": 0.7157,
+      "entry": 0.78,
+      "exit": 1.515,
+      "max_loss": 0.78,
+      "pnl": 0.735,
+      "r_mult": 0.9423,
       "reason": "target",
-      "confidence": 68.9,
+      "confidence": 74.4,
       "direction": "bear"
     },
     {
@@ -769,20 +769,20 @@
       "pnl": -0.5179,
       "r_mult": -0.6473,
       "reason": "invalidation",
-      "confidence": 72.2,
+      "confidence": 72.7,
       "direction": "bear"
     },
     {
       "strategy": "long_call",
-      "entry_date": "2019-06-28",
-      "exit_date": "2019-07-15",
-      "entry": 1.28,
-      "exit": 2.4822,
-      "max_loss": 1.28,
-      "pnl": 1.2022,
-      "r_mult": 0.9392,
+      "entry_date": "2019-07-03",
+      "exit_date": "2019-07-19",
+      "entry": 1.11,
+      "exit": 1.901,
+      "max_loss": 1.11,
+      "pnl": 0.791,
+      "r_mult": 0.7126,
       "reason": "target",
-      "confidence": 61.1,
+      "confidence": 61.6,
       "direction": "bull"
     },
     {
@@ -808,72 +808,59 @@
       "pnl": -0.64,
       "r_mult": -0.3787,
       "reason": "invalidation",
-      "confidence": 67.0,
+      "confidence": 61.9,
       "direction": "bear"
     },
     {
-      "strategy": "long_call",
+      "strategy": "bull_call_debit",
       "entry_date": "2019-11-25",
       "exit_date": "2019-12-16",
-      "entry": 1.78,
-      "exit": 3.6575,
-      "max_loss": 1.78,
-      "pnl": 1.8775,
-      "r_mult": 1.0548,
+      "entry": 0.84,
+      "exit": 1.8511,
+      "max_loss": 0.84,
+      "pnl": 1.0111,
+      "r_mult": 1.2037,
       "reason": "target",
-      "confidence": 67.8,
-      "direction": "bull"
-    },
-    {
-      "strategy": "long_call",
-      "entry_date": "2019-12-23",
-      "exit_date": "2020-01-07",
-      "entry": 2.29,
-      "exit": 4.5481,
-      "max_loss": 2.29,
-      "pnl": 2.2581,
-      "r_mult": 0.9861,
-      "reason": "target",
-      "confidence": 61.0,
-      "direction": "bull"
-    },
-    {
-      "strategy": "long_call",
-      "entry_date": "2020-01-08",
-      "exit_date": "2020-01-13",
-      "entry": 2.57,
-      "exit": 4.2286,
-      "max_loss": 2.57,
-      "pnl": 1.6586,
-      "r_mult": 0.6454,
-      "reason": "target",
-      "confidence": 60.5,
+      "confidence": 69.5,
       "direction": "bull"
     },
     {
       "strategy": "bull_call_debit",
-      "entry_date": "2020-01-14",
-      "exit_date": "2020-01-30",
-      "entry": 1.38,
-      "exit": 3.1908,
-      "max_loss": 1.38,
-      "pnl": 1.8108,
-      "r_mult": 1.3121,
+      "entry_date": "2019-12-18",
+      "exit_date": "2020-01-03",
+      "entry": 1.08,
+      "exit": 2.249,
+      "max_loss": 1.08,
+      "pnl": 1.169,
+      "r_mult": 1.0824,
       "reason": "target",
-      "confidence": 61.4,
+      "confidence": 63.6,
+      "direction": "bull"
+    },
+    {
+      "strategy": "bull_call_debit",
+      "entry_date": "2020-01-08",
+      "exit_date": "2020-01-22",
+      "entry": 1.04,
+      "exit": 2.2664,
+      "max_loss": 1.04,
+      "pnl": 1.2264,
+      "r_mult": 1.1792,
+      "reason": "target",
+      "confidence": 61.1,
       "direction": "bull"
     },
     {
       "strategy": "bull_put_credit",
-      "entry_date": "2020-02-03",
-      "exit_date": "2020-02-21",
-      "entry": 0.54,
-      "exit": 0.309,
-      "max_loss": 1.46,
-      "pnl": 0.231,
-      "r_mult": 0.1582,
-      "reason": "time",
-      "confidence": 70.5,
+      "entry_date": "2020-01-30",
+      "exit_date": "2020-02-04",
+      "entry": 0.25,
+      "exit": 0.0968,
+      "max_loss": 0.75,
+      "pnl": 0.1532,
+      "r_mult": 0.2043,
+      "reason": "target",
+      "confidence": 70.9,
       "direction": "bull"
     },
     {
@@ -912,33 +899,33 @@
       "pnl": 0.314,
       "r_mult": 0.2309,
       "reason": "target",
-      "confidence": 76.8,
+      "confidence": 83.7,
       "direction": "bull"
     },
     {
-      "strategy": "long_call",
+      "strategy": "bull_call_debit",
       "entry_date": "2020-05-27",
       "exit_date": "2020-06-10",
-      "entry": 7.82,
-      "exit": 16.3338,
-      "max_loss": 7.82,
-      "pnl": 8.5138,
-      "r_mult": 1.0887,
+      "entry": 2.85,
+      "exit": 6.0797,
+      "max_loss": 2.85,
+      "pnl": 3.2297,
+      "r_mult": 1.1332,
       "reason": "target",
-      "confidence": 60.8,
+      "confidence": 65.4,
       "direction": "bull"
     },
     {
-      "strategy": "long_call",
+      "strategy": "bull_call_debit",
       "entry_date": "2020-06-25",
-      "exit_date": "2020-07-01",
-      "entry": 7.61,
-      "exit": 13.2298,
-      "max_loss": 7.61,
-      "pnl": 5.6198,
-      "r_mult": 0.7385,
+      "exit_date": "2020-07-02",
+      "entry": 3.36,
+      "exit": 7.0579,
+      "max_loss": 3.36,
+      "pnl": 3.6979,
+      "r_mult": 1.1006,
       "reason": "target",
-      "confidence": 61.4,
+      "confidence": 68.2,
       "direction": "bull"
     },
     {
@@ -951,7 +938,7 @@
       "pnl": 0.0905,
       "r_mult": 0.0171,
       "reason": "time",
-      "confidence": 62.5,
+      "confidence": 63.4,
       "direction": "bull"
     },
     {
@@ -964,7 +951,7 @@
       "pnl": 7.9586,
       "r_mult": 1.1652,
       "reason": "target",
-      "confidence": 70.9,
+      "confidence": 71.2,
       "direction": "bull"
     },
     {
@@ -977,7 +964,7 @@
       "pnl": 7.8568,
       "r_mult": 1.0574,
       "reason": "target",
-      "confidence": 61.7,
+      "confidence": 63.7,
       "direction": "bull"
     },
     {
@@ -990,7 +977,7 @@
       "pnl": -5.8781,
       "r_mult": -0.6553,
       "reason": "invalidation",
-      "confidence": 67.8,
+      "confidence": 67.4,
       "direction": "bull"
     },
     {
@@ -1007,16 +994,16 @@
       "direction": "bull"
     },
     {
-      "strategy": "long_call",
+      "strategy": "bull_call_debit",
       "entry_date": "2020-11-23",
       "exit_date": "2020-12-07",
-      "entry": 23.1,
-      "exit": 46.9874,
-      "max_loss": 23.1,
-      "pnl": 23.8874,
-      "r_mult": 1.0341,
+      "entry": 10.62,
+      "exit": 23.4162,
+      "max_loss": 10.62,
+      "pnl": 12.7962,
+      "r_mult": 1.2049,
       "reason": "target",
-      "confidence": 62.8,
+      "confidence": 71.3,
       "direction": "bull"
     },
     {
@@ -1029,20 +1016,7 @@
       "pnl": 13.9222,
       "r_mult": 0.6085,
       "reason": "target",
-      "confidence": 66.6,
-      "direction": "bull"
-    },
-    {
-      "strategy": "long_call",
-      "entry_date": "2021-01-08",
-      "exit_date": "2021-01-28",
-      "entry": 30.12,
-      "exit": 14.9233,
-      "max_loss": 30.12,
-      "pnl": -15.1967,
-      "r_mult": -0.5045,
-      "reason": "stop",
-      "confidence": 60.1,
+      "confidence": 65.3,
       "direction": "bull"
     },
     {
@@ -1055,7 +1029,7 @@
       "pnl": -16.8793,
       "r_mult": -0.5135,
       "reason": "stop",
-      "confidence": 64.6,
+      "confidence": 62.7,
       "direction": "bull"
     },
     {
@@ -1068,7 +1042,7 @@
       "pnl": 21.4279,
       "r_mult": 0.6343,
       "reason": "target",
-      "confidence": 69.4,
+      "confidence": 66.9,
       "direction": "bear"
     },
     {
@@ -1081,7 +1055,7 @@
       "pnl": -10.3382,
       "r_mult": -0.353,
       "reason": "invalidation",
-      "confidence": 67.4,
+      "confidence": 64.7,
       "direction": "bear"
     },
     {
@@ -1094,20 +1068,20 @@
       "pnl": -12.2133,
       "r_mult": -0.5285,
       "reason": "stop",
-      "confidence": 70.9,
+      "confidence": 71.3,
       "direction": "bear"
     },
     {
-      "strategy": "long_call",
+      "strategy": "bull_call_debit",
       "entry_date": "2021-04-13",
       "exit_date": "2021-04-27",
-      "entry": 30.76,
-      "exit": 14.422,
-      "max_loss": 30.76,
-      "pnl": -16.338,
-      "r_mult": -0.5311,
+      "entry": 13.35,
+      "exit": 5.4915,
+      "max_loss": 13.35,
+      "pnl": -7.8585,
+      "r_mult": -0.5887,
       "reason": "stop",
-      "confidence": 66.2,
+      "confidence": 72.2,
       "direction": "bull"
     },
     {
@@ -1120,7 +1094,7 @@
       "pnl": -13.5092,
       "r_mult": -0.5096,
       "reason": "stop",
-      "confidence": 66.4,
+      "confidence": 60.7,
       "direction": "bear"
     },
     {
@@ -1185,7 +1159,7 @@
       "pnl": -11.7252,
       "r_mult": -0.7193,
       "reason": "invalidation",
-      "confidence": 63.3,
+      "confidence": 63.1,
       "direction": "bull"
     },
     {
@@ -1198,7 +1172,7 @@
       "pnl": 1.5089,
       "r_mult": 0.2104,
       "reason": "target",
-      "confidence": 78.1,
+      "confidence": 76.4,
       "direction": "bull"
     },
     {
@@ -1211,33 +1185,33 @@
       "pnl": -1.9208,
       "r_mult": -0.1754,
       "reason": "time",
-      "confidence": 66.0,
+      "confidence": 63.2,
       "direction": "bull"
     },
     {
-      "strategy": "bear_put_debit",
+      "strategy": "bear_call_credit",
       "entry_date": "2021-12-13",
-      "exit_date": "2021-12-27",
-      "entry": 25.38,
-      "exit": 9.4446,
-      "max_loss": 25.38,
-      "pnl": -15.9354,
-      "r_mult": -0.6279,
-      "reason": "invalidation",
-      "confidence": 67.5,
+      "exit_date": "2021-12-20",
+      "entry": 1.7,
+      "exit": 0.8112,
+      "max_loss": 8.3,
+      "pnl": 0.8888,
+      "r_mult": 0.1071,
+      "reason": "target",
+      "confidence": 62.7,
       "direction": "bear"
     },
     {
       "strategy": "bull_put_credit",
-      "entry_date": "2021-12-28",
+      "entry_date": "2021-12-27",
       "exit_date": "2022-01-14",
-      "entry": 4.03,
+      "entry": 4.05,
       "exit": 4.7262,
-      "max_loss": 10.97,
-      "pnl": -0.6962,
-      "r_mult": -0.0635,
+      "max_loss": 10.95,
+      "pnl": -0.6762,
+      "r_mult": -0.0618,
       "reason": "time",
-      "confidence": 75.5,
+      "confidence": 70.6,
       "direction": "bull"
     },
     {
@@ -1250,7 +1224,7 @@
       "pnl": -0.0959,
       "r_mult": -0.0117,
       "reason": "time",
-      "confidence": 61.3,
+      "confidence": 61.5,
       "direction": "neutral"
     },
     {
@@ -1263,7 +1237,7 @@
       "pnl": -2.1264,
       "r_mult": -0.2541,
       "reason": "stop",
-      "confidence": 69.3,
+      "confidence": 74.5,
       "direction": "bear"
     },
     {
@@ -1276,7 +1250,7 @@
       "pnl": 1.347,
       "r_mult": 0.1858,
       "reason": "target",
-      "confidence": 66.1,
+      "confidence": 68.6,
       "direction": "bull"
     },
     {
@@ -1289,7 +1263,7 @@
       "pnl": -1.1185,
       "r_mult": -0.1036,
       "reason": "time",
-      "confidence": 80.3,
+      "confidence": 83.6,
       "direction": "bull"
     },
     {
@@ -1302,7 +1276,7 @@
       "pnl": -3.4821,
       "r_mult": -0.4877,
       "reason": "invalidation",
-      "confidence": 62.5,
+      "confidence": 67.4,
       "direction": "bull"
     },
     {
@@ -1359,15 +1333,15 @@
     },
     {
       "strategy": "iron_condor",
-      "entry_date": "2022-07-13",
-      "exit_date": "2022-07-29",
+      "entry_date": "2022-07-05",
+      "exit_date": "2022-07-20",
       "entry": 0.89,
-      "exit": 1.2221,
+      "exit": 0.3809,
       "max_loss": 4.11,
-      "pnl": -0.3321,
-      "r_mult": -0.0808,
-      "reason": "time",
-      "confidence": 64.1,
+      "pnl": 0.5091,
+      "r_mult": 0.1239,
+      "reason": "target",
+      "confidence": 60.1,
       "direction": "neutral"
     },
     {
@@ -1380,7 +1354,7 @@
       "pnl": -2.4537,
       "r_mult": -0.3446,
       "reason": "invalidation",
-      "confidence": 67.1,
+      "confidence": 72.9,
       "direction": "bull"
     },
     {
@@ -1393,20 +1367,33 @@
       "pnl": 0.6736,
       "r_mult": 0.1087,
       "reason": "target",
-      "confidence": 72.3,
+      "confidence": 74.3,
+      "direction": "bear"
+    },
+    {
+      "strategy": "bear_call_credit",
+      "entry_date": "2022-11-02",
+      "exit_date": "2022-11-07",
+      "entry": 1.33,
+      "exit": 0.572,
+      "max_loss": 6.17,
+      "pnl": 0.758,
+      "r_mult": 0.1229,
+      "reason": "target",
+      "confidence": 70.9,
       "direction": "bear"
     },
     {
       "strategy": "bear_put_debit",
-      "entry_date": "2022-11-02",
-      "exit_date": "2022-11-09",
-      "entry": 16.57,
-      "exit": 31.7082,
-      "max_loss": 16.57,
-      "pnl": 15.1382,
-      "r_mult": 0.9136,
-      "reason": "target",
-      "confidence": 70.1,
+      "entry_date": "2022-11-08",
+      "exit_date": "2022-12-02",
+      "entry": 14.53,
+      "exit": 9.989,
+      "max_loss": 14.53,
+      "pnl": -4.541,
+      "r_mult": -0.3125,
+      "reason": "time",
+      "confidence": 74.7,
       "direction": "bear"
     },
     {
@@ -1419,7 +1406,7 @@
       "pnl": 0.7309,
       "r_mult": 0.1169,
       "reason": "target",
-      "confidence": 78.1,
+      "confidence": 78.2,
       "direction": "bear"
     },
     {
@@ -1432,7 +1419,7 @@
       "pnl": 0.31,
       "r_mult": 0.0709,
       "reason": "target",
-      "confidence": 75.3,
+      "confidence": 80.2,
       "direction": "bear"
     },
     {
@@ -1445,7 +1432,7 @@
       "pnl": 0.4952,
       "r_mult": 0.119,
       "reason": "target",
-      "confidence": 64.1,
+      "confidence": 68.9,
       "direction": "bear"
     },
     {
@@ -1501,6 +1488,19 @@
       "direction": "bull"
     },
     {
+      "strategy": "iron_condor",
+      "entry_date": "2023-03-21",
+      "exit_date": "2023-03-30",
+      "entry": 1.73,
+      "exit": 0.8535,
+      "max_loss": 5.77,
+      "pnl": 0.8765,
+      "r_mult": 0.1519,
+      "reason": "target",
+      "confidence": 80.4,
+      "direction": "neutral"
+    },
+    {
       "strategy": "bear_put_debit",
       "entry_date": "2023-05-09",
       "exit_date": "2023-05-19",
@@ -1510,34 +1510,8 @@
       "pnl": -5.7797,
       "r_mult": -0.5151,
       "reason": "invalidation",
-      "confidence": 65.9,
+      "confidence": 68.4,
       "direction": "bear"
-    },
-    {
-      "strategy": "long_call",
-      "entry_date": "2023-05-22",
-      "exit_date": "2023-05-24",
-      "entry": 15.91,
-      "exit": 11.4331,
-      "max_loss": 15.91,
-      "pnl": -4.4769,
-      "r_mult": -0.2814,
-      "reason": "invalidation",
-      "confidence": 61.1,
-      "direction": "bull"
-    },
-    {
-      "strategy": "long_call",
-      "entry_date": "2023-05-26",
-      "exit_date": "2023-06-02",
-      "entry": 15.89,
-      "exit": 29.8722,
-      "max_loss": 15.89,
-      "pnl": 13.9822,
-      "r_mult": 0.8799,
-      "reason": "target",
-      "confidence": 61.5,
-      "direction": "bull"
     },
     {
       "strategy": "bull_call_debit",
@@ -1549,20 +1523,20 @@
       "pnl": -7.5889,
       "r_mult": -0.6009,
       "reason": "stop",
-      "confidence": 73.5,
+      "confidence": 75.2,
       "direction": "bull"
     },
     {
-      "strategy": "long_put",
+      "strategy": "bear_put_debit",
       "entry_date": "2023-08-07",
       "exit_date": "2023-08-17",
-      "entry": 29.6,
-      "exit": 50.4909,
-      "max_loss": 29.6,
-      "pnl": 20.8909,
-      "r_mult": 0.7058,
+      "entry": 16.01,
+      "exit": 30.5342,
+      "max_loss": 16.01,
+      "pnl": 14.5242,
+      "r_mult": 0.9072,
       "reason": "target",
-      "confidence": 60.6,
+      "confidence": 69.7,
       "direction": "bear"
     },
     {
@@ -1575,33 +1549,20 @@
       "pnl": -8.2024,
       "r_mult": -0.6701,
       "reason": "stop",
-      "confidence": 66.9,
+      "confidence": 70.0,
       "direction": "bull"
     },
     {
-      "strategy": "bull_call_debit",
+      "strategy": "bull_put_credit",
       "entry_date": "2023-11-15",
-      "exit_date": "2023-11-16",
-      "entry": 10.09,
-      "exit": 7.3403,
-      "max_loss": 10.09,
-      "pnl": -2.7497,
-      "r_mult": -0.2725,
-      "reason": "invalidation",
-      "confidence": 75.0,
-      "direction": "bull"
-    },
-    {
-      "strategy": "bull_call_debit",
-      "entry_date": "2023-11-21",
-      "exit_date": "2023-12-15",
-      "entry": 10.69,
-      "exit": 13.7469,
-      "max_loss": 10.69,
-      "pnl": 3.0569,
-      "r_mult": 0.286,
+      "exit_date": "2023-12-01",
+      "entry": 2.08,
+      "exit": 1.5574,
+      "max_loss": 5.42,
+      "pnl": 0.5226,
+      "r_mult": 0.0964,
       "reason": "time",
-      "confidence": 72.9,
+      "confidence": 76.4,
       "direction": "bull"
     },
     {
@@ -1614,7 +1575,7 @@
       "pnl": 0.6756,
       "r_mult": 0.1059,
       "reason": "target",
-      "confidence": 67.0,
+      "confidence": 65.2,
       "direction": "bear"
     },
     {
@@ -1627,20 +1588,20 @@
       "pnl": 0.7444,
       "r_mult": 0.1205,
       "reason": "target",
-      "confidence": 70.8,
+      "confidence": 75.2,
       "direction": "bear"
     },
     {
-      "strategy": "bear_put_debit",
+      "strategy": "bear_call_credit",
       "entry_date": "2024-04-02",
-      "exit_date": "2024-04-18",
-      "entry": 10.17,
-      "exit": 17.6484,
-      "max_loss": 10.17,
-      "pnl": 7.4784,
-      "r_mult": 0.7353,
+      "exit_date": "2024-04-16",
+      "entry": 0.85,
+      "exit": 0.3198,
+      "max_loss": 4.15,
+      "pnl": 0.5302,
+      "r_mult": 0.1277,
       "reason": "target",
-      "confidence": 66.6,
+      "confidence": 70.8,
       "direction": "bear"
     },
     {
@@ -1670,16 +1631,29 @@
       "direction": "neutral"
     },
     {
-      "strategy": "long_call",
+      "strategy": "bull_call_debit",
       "entry_date": "2024-06-26",
       "exit_date": "2024-07-02",
-      "entry": 16.43,
-      "exit": 43.2319,
-      "max_loss": 16.43,
-      "pnl": 26.8019,
-      "r_mult": 1.6313,
+      "entry": 9.99,
+      "exit": 22.0787,
+      "max_loss": 9.99,
+      "pnl": 12.0887,
+      "r_mult": 1.2101,
       "reason": "target",
-      "confidence": 61.1,
+      "confidence": 63.7,
+      "direction": "bull"
+    },
+    {
+      "strategy": "bull_put_credit",
+      "entry_date": "2024-07-03",
+      "exit_date": "2024-07-19",
+      "entry": 2.02,
+      "exit": 2.2895,
+      "max_loss": 5.48,
+      "pnl": -0.2695,
+      "r_mult": -0.0492,
+      "reason": "time",
+      "confidence": 64.1,
       "direction": "bull"
     },
     {
@@ -1718,20 +1692,20 @@
       "pnl": -0.5647,
       "r_mult": -0.0975,
       "reason": "time",
-      "confidence": 64.3,
+      "confidence": 65.7,
       "direction": "neutral"
     },
     {
-      "strategy": "long_call",
+      "strategy": "bull_put_credit",
       "entry_date": "2024-10-04",
       "exit_date": "2024-10-11",
-      "entry": 22.67,
-      "exit": 8.1164,
-      "max_loss": 22.67,
-      "pnl": -14.5536,
-      "r_mult": -0.642,
+      "entry": 2.71,
+      "exit": 5.7926,
+      "max_loss": 7.29,
+      "pnl": -3.0826,
+      "r_mult": -0.4229,
       "reason": "invalidation",
-      "confidence": 60.4,
+      "confidence": 74.4,
       "direction": "bull"
     },
     {
@@ -1744,7 +1718,7 @@
       "pnl": 0.6507,
       "r_mult": 0.1043,
       "reason": "target",
-      "confidence": 64.4,
+      "confidence": 71.7,
       "direction": "bear"
     },
     {
@@ -1783,7 +1757,20 @@
       "pnl": 2.6298,
       "r_mult": 0.2462,
       "reason": "target",
-      "confidence": 76.2,
+      "confidence": 82.8,
+      "direction": "bull"
+    },
+    {
+      "strategy": "bull_put_credit",
+      "entry_date": "2024-12-16",
+      "exit_date": "2024-12-31",
+      "entry": 4.06,
+      "exit": 8.3462,
+      "max_loss": 10.94,
+      "pnl": -4.2862,
+      "r_mult": -0.3918,
+      "reason": "invalidation",
+      "confidence": 63.2,
       "direction": "bull"
     },
     {
@@ -1796,21 +1783,21 @@
       "pnl": 1.4443,
       "r_mult": 0.1355,
       "reason": "time",
-      "confidence": 68.3,
+      "confidence": 68.7,
       "direction": "bull"
     },
     {
-      "strategy": "bear_put_debit",
-      "entry_date": "2025-01-29",
-      "exit_date": "2025-02-11",
-      "entry": 30.52,
-      "exit": 58.1717,
-      "max_loss": 30.52,
-      "pnl": 27.6517,
-      "r_mult": 0.906,
-      "reason": "target",
-      "confidence": 64.9,
-      "direction": "bear"
+      "strategy": "iron_condor",
+      "entry_date": "2025-01-28",
+      "exit_date": "2025-02-14",
+      "entry": 3.3,
+      "exit": 1.9145,
+      "max_loss": 11.7,
+      "pnl": 1.3855,
+      "r_mult": 0.1184,
+      "reason": "time",
+      "confidence": 61.2,
+      "direction": "neutral"
     },
     {
       "strategy": "bear_put_debit",
@@ -1822,7 +1809,7 @@
       "pnl": 12.8012,
       "r_mult": 0.6394,
       "reason": "target",
-      "confidence": 66.0,
+      "confidence": 66.9,
       "direction": "bear"
     },
     {
@@ -1874,46 +1861,46 @@
       "pnl": -1.7992,
       "r_mult": -0.2137,
       "reason": "stop",
-      "confidence": 72.3,
+      "confidence": 78.2,
+      "direction": "bear"
+    },
+    {
+      "strategy": "bear_call_credit",
+      "entry_date": "2025-06-12",
+      "exit_date": "2025-07-01",
+      "entry": 1.6,
+      "exit": 0.7156,
+      "max_loss": 8.4,
+      "pnl": 0.8844,
+      "r_mult": 0.1053,
+      "reason": "target",
+      "confidence": 74.4,
+      "direction": "bear"
+    },
+    {
+      "strategy": "bear_call_credit",
+      "entry_date": "2025-07-02",
+      "exit_date": "2025-07-07",
+      "entry": 1.59,
+      "exit": 0.7671,
+      "max_loss": 8.41,
+      "pnl": 0.8229,
+      "r_mult": 0.0978,
+      "reason": "target",
+      "confidence": 68.5,
       "direction": "bear"
     },
     {
       "strategy": "bear_put_debit",
-      "entry_date": "2025-06-12",
-      "exit_date": "2025-06-23",
-      "entry": 30.25,
-      "exit": 18.3739,
-      "max_loss": 30.25,
-      "pnl": -11.8761,
-      "r_mult": -0.3926,
-      "reason": "invalidation",
-      "confidence": 68.6,
-      "direction": "bear"
-    },
-    {
-      "strategy": "bull_put_credit",
-      "entry_date": "2025-06-24",
-      "exit_date": "2025-07-11",
-      "entry": 2.88,
-      "exit": 3.1031,
-      "max_loss": 7.12,
-      "pnl": -0.2231,
-      "r_mult": -0.0313,
-      "reason": "time",
-      "confidence": 68.3,
-      "direction": "bull"
-    },
-    {
-      "strategy": "long_put",
       "entry_date": "2025-07-15",
       "exit_date": "2025-07-18",
-      "entry": 45.88,
-      "exit": 33.9938,
-      "max_loss": 45.88,
-      "pnl": -11.8862,
-      "r_mult": -0.2591,
+      "entry": 24.84,
+      "exit": 17.4036,
+      "max_loss": 24.84,
+      "pnl": -7.4364,
+      "r_mult": -0.2994,
       "reason": "invalidation",
-      "confidence": 62.6,
+      "confidence": 64.1,
       "direction": "bear"
     },
     {
@@ -1926,7 +1913,7 @@
       "pnl": -16.0827,
       "r_mult": -0.3916,
       "reason": "time",
-      "confidence": 62.3,
+      "confidence": 61.1,
       "direction": "bull"
     },
     {
@@ -1939,7 +1926,7 @@
       "pnl": -7.9012,
       "r_mult": -0.1776,
       "reason": "time",
-      "confidence": 65.1,
+      "confidence": 63.1,
       "direction": "bear"
     },
     {
@@ -1952,7 +1939,7 @@
       "pnl": 4.7108,
       "r_mult": 0.1197,
       "reason": "time",
-      "confidence": 63.1,
+      "confidence": 62.5,
       "direction": "bear"
     },
     {
@@ -1978,7 +1965,7 @@
       "pnl": -15.8503,
       "r_mult": -0.4925,
       "reason": "invalidation",
-      "confidence": 68.9,
+      "confidence": 68.2,
       "direction": "bear"
     },
     {
@@ -1991,7 +1978,20 @@
       "pnl": -11.1531,
       "r_mult": -0.3531,
       "reason": "invalidation",
-      "confidence": 61.1,
+      "confidence": 61.5,
+      "direction": "bull"
+    },
+    {
+      "strategy": "bull_call_debit",
+      "entry_date": "2026-05-27",
+      "exit_date": "2026-06-01",
+      "entry": 11.72,
+      "exit": 6.4486,
+      "max_loss": 11.72,
+      "pnl": -5.2714,
+      "r_mult": -0.4498,
+      "reason": "invalidation",
+      "confidence": 61.0,
       "direction": "bull"
     },
     {
@@ -2004,7 +2004,7 @@
       "pnl": -6.1321,
       "r_mult": -0.2704,
       "reason": "invalidation",
-      "confidence": 74.3,
+      "confidence": 73.7,
       "direction": "bear"
     },
     {
@@ -2017,7 +2017,7 @@
       "pnl": 0.9514,
       "r_mult": 0.0817,
       "reason": "time",
-      "confidence": 77.3,
+      "confidence": 77.1,
       "direction": "neutral"
     },
     {
@@ -2047,29 +2047,16 @@
       "direction": "bear"
     },
     {
-      "strategy": "bull_call_debit",
+      "strategy": "bull_put_credit",
       "entry_date": "2026-09-08",
-      "exit_date": "2026-09-15",
-      "entry": 19.01,
-      "exit": 13.9638,
-      "max_loss": 19.01,
-      "pnl": -5.0462,
-      "r_mult": -0.2655,
-      "reason": "invalidation",
-      "confidence": 63.0,
-      "direction": "bull"
-    },
-    {
-      "strategy": "bull_call_debit",
-      "entry_date": "2026-09-17",
-      "exit_date": "2026-10-09",
-      "entry": 17.96,
-      "exit": 19.966,
-      "max_loss": 17.96,
-      "pnl": 2.006,
-      "r_mult": 0.1117,
+      "exit_date": "2026-09-25",
+      "entry": 3.97,
+      "exit": 2.3368,
+      "max_loss": 11.03,
+      "pnl": 1.6332,
+      "r_mult": 0.1481,
       "reason": "time",
-      "confidence": 62.8,
+      "confidence": 73.4,
       "direction": "bull"
     },
     {
@@ -2082,7 +2069,7 @@
       "pnl": 0.5302,
       "r_mult": 0.0461,
       "reason": "time",
-      "confidence": 65.0,
+      "confidence": 64.2,
       "direction": "neutral"
     }
   ]
