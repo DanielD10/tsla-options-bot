@@ -6,6 +6,11 @@ on:
     # 9:45 AM-3:55 PM New York time, so this covers both standard and daylight time.
     - cron: "15,45 13-20 * * 1-5"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Run a scan now even if the market is closed (no alerts sent)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # commit IV history and alert state
@@ -31,7 +36,12 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           TRADIER_TOKEN: ${{ secrets.TRADIER_TOKEN }}
-        run: python -m tslabot scan --notify --market-hours-only
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python -m tslabot scan
+          else
+            python -m tslabot scan --notify --market-hours-only
+          fi
       - name: Save IV history and alert state
         run: |
           git config user.name "github-actions[bot]"

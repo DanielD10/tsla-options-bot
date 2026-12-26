@@ -22,7 +22,7 @@ def cmd_scan(args) -> int:
         print("Market closed; skipping scan.")
         return 0
     provider = get_provider(args.provider or cfg["provider"], cfg["symbol"])
-    res = scan(provider, cfg, now=now)
+    res = scan(provider, cfg, now=now, record_iv=market_open(now))
     # 1) watch open trades first, so a SELL never waits behind a new BUY
     mon = positions.monitor(provider, res.chain, res.spot, now, res.r, cfg, notify=args.notify)
     # 2) then look for a new entry
