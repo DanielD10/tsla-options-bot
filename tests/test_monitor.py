@@ -143,7 +143,8 @@ def test_first_target_then_trailing_stop(cfg, tmp_path):
 def test_buy_options_mode_only_buys_calls_or_puts(cfg):
     from tslabot.regime import strategy_for
     assert strategy_for("bull", "high", cfg) == "long_call"
-    assert strategy_for("bear", "low", cfg) == "long_put"
+    assert strategy_for("bear", "low", cfg) is None  # calls only
+    assert strategy_for("bear", "low", {**cfg, "directions": ["bull", "bear"]}) == "long_put"
     assert strategy_for("neutral", "high", cfg) is None
-    cfg2 = {**cfg, "mode": "all"}
+    cfg2 = {**cfg, "mode": "all", "directions": ["bull", "bear"]}
     assert strategy_for("bull", "high", cfg2) == "bull_put_credit"

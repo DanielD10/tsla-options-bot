@@ -8,6 +8,7 @@ min_confidence = 60         # alerts below this score are logged, not sent
 # "buy_options": only buy single calls (bullish trigger) or puts (bearish trigger), Daniel's style.
 # "all": pick spreads, credit spreads or condors by the volatility regime as well.
 mode = "buy_options"
+directions = ["bull"]       # "bull" = calls, "bear" = puts. Calls only for now.
 
 [risk]
 # Required before alerts are treated as live. Leave 0 to run in paper mode:

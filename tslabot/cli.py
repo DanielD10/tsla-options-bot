@@ -75,6 +75,23 @@ def cmd_compare(args) -> int:
     return 0
 
 
+def cmd_diagnose(args) -> int:
+    import json as _json
+
+    from .backtest import diagnose
+    from .data import YahooProvider
+
+    cfg = config.load(args.config)
+    hist = YahooProvider(cfg["symbol"]).history(years=3)
+    text, rows = diagnose(hist, cfg, args.since)
+    out = ROOT / "reports"
+    out.mkdir(exist_ok=True)
+    (out / "diagnose.md").write_text(text)
+    (out / "diagnose.json").write_text(_json.dumps(rows, indent=2))
+    print(text)
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="tslabot", description="TSLA options alert bot (alerts only, never trades)")
     p.add_argument("--config", default=None)
@@ -93,6 +110,9 @@ def main(argv=None) -> int:
     cp = sub.add_parser("compare", help="compare exit styles on real history")
     cp.add_argument("--years", type=int, default=12)
     cp.set_defaults(func=cmd_compare)
+    dg = sub.add_parser("diagnose", help="every bullish trigger since a date, and how one call would have done")
+    dg.add_argument("--since", required=True)
+    dg.set_defaults(func=cmd_diagnose)
     args = p.parse_args(argv)
     return args.func(args)
 

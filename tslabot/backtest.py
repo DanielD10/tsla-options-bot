@@ -429,3 +429,70 @@ def compare(hist: pd.DataFrame, cfg: dict) -> tuple[str, dict]:
             f"${s.get('cost_today', 0):,.0f} |")
     lines += ["", "Option prices are modeled with Black-Scholes (see backtest.md for the limits).", ""]
     return "\n".join(lines), data
+
+
+# ---------------------------------------------------------------- recent-window check
+
+def diagnose(hist: pd.DataFrame, cfg: dict, since: str, r: float = 0.03) -> tuple[str, list[dict]]:
+    """Every day since `since` with a fresh bullish trigger: would the bot have alerted, and what would
+    one call bought that day have done under the current exits? Ignores the one-trade-at-a-time rule
+    so every trigger is shown."""
+    df = ind.add_all(hist)
+    base_iv = (0.5 * (df["hv20"] + df["hv60"])).bfill() * IV_PREMIUM
+    rows = []
+    start = int(df.index.searchsorted(pd.Timestamp(since)))
+    for i in range(max(start, 260), len(df)):
+        row = df.iloc[i]
+        bull = trig.for_direction(trig.find(df.iloc[max(0, i - 59): i + 1]), "bull")
+        if not bull:
+            continue
+        trend = read_trend(row, cfg)
+        iv_now = float(base_iv.iloc[i])
+        hv_hist = df["hv20"].iloc[: i].dropna().iloc[-251:]
+        rank, pct = ind.rank_and_percentile(pd.concat([hv_hist, pd.Series([iv_now])], ignore_index=True), 252)
+        vol = VolRead(iv=iv_now, hv20=float(row["hv20"]), iv_rank=rank, iv_percentile=pct,
+                      regime=classify_vol(rank, cfg), source="hv_proxy", iv_hv_ratio=IV_PREMIUM)
+        today, spot = df.index[i].date(), float(row["close"])
+        levels = ind.swing_levels(hist.iloc[: i + 1])
+        ctx = Context(spot=spot, today=today, r=r, atr=float(row["atr14"]), support=levels["support"],
+                      resistance=levels["resistance"], events=[], trend=trend, vol=vol)
+        chain, exps = modeled_chain(spot, iv_now, today, r)
+        t = build_trade("long_call", chain, exps, ctx, cfg)
+        if t is None:
+            continue
+        score(t, ctx, cfg, liquidity_known=False)
+        blocked = []
+        if trend.direction != "bull":
+            blocked.append(f"trend {trend.direction} (score {trend.score:+.2f}, ADX {trend.adx:.0f})")
+        if t.confidence < cfg["min_confidence"]:
+            blocked.append(f"confidence {t.confidence:.0f}")
+        out = _exit_loop(t, df, i, base_iv, r, cfg)
+        entry = t.entry_high
+        if out is None:
+            j = len(df) - 1
+            val = mark(t, float(df["close"].iloc[j]), float(base_iv.iloc[j]), df.index[j].date(), r, "close")
+            pnl, reason, exit_d = val - entry, "still open", df.index[j].date()
+        else:
+            j, val, pnl, _, reason, entry = out
+            exit_d = df.index[j].date()
+        # best value reached while held, to show how far it ran
+        peak = max(mark(t, float(df["close"].iloc[k]), float(base_iv.iloc[k]), df.index[k].date(), r, "close")
+                   for k in range(i + 1, j + 1)) if j > i else val
+        rows.append({
+            "date": str(today), "spot": round(spot, 2), "triggers": [x.name for x in bull],
+            "strike": t.legs[0].strike, "expiry": str(t.expiry), "cost": round(entry * 100),
+            "bot_alerts": not blocked, "blocked_by": "; ".join(blocked),
+            "exit_date": str(exit_d), "exit_reason": reason, "pnl": round(pnl * 100),
+            "pct": round(pnl / entry * 100), "peak_pct": round((peak - entry) / entry * 100),
+        })
+    lines = [f"# Bullish triggers since {since}", "",
+             "One call per trigger day under the current exits (+50% first target with the stop raised "
+             "to +25%, +100% target, -50% stop). Option prices are modeled, not real fills.", "",
+             "| Day | TSLA | Trigger | Call | Cost | Bot alerts? | Result | P&L | Best it got |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for x in rows:
+        alert = "yes" if x["bot_alerts"] else f"no: {x['blocked_by']}"
+        lines.append(f"| {x['date']} | ${x['spot']:,.2f} | {', '.join(x['triggers'])} | ${x['strike']:g} exp {x['expiry']} | "
+                     f"${x['cost']:,} | {alert} | {x['exit_reason']} {x['exit_date']} | ${x['pnl']:+,} ({x['pct']:+}%) | "
+                     f"{x['peak_pct']:+}% |")
+    return "\n".join(lines) + "\n", rows

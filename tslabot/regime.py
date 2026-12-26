@@ -151,6 +151,8 @@ BUY_OPTIONS_MAP = {"bull": "long_call", "bear": "long_put"}
 
 
 def strategy_for(direction: str, regime: str, cfg: dict | None = None) -> str | None:
+    if cfg is not None and direction in ("bull", "bear") and direction not in cfg.get("directions", ["bull", "bear"]):
+        return None
     if cfg is not None and cfg.get("mode") == "buy_options":
         return BUY_OPTIONS_MAP.get(direction)
     return STRATEGY_MAP.get((direction, regime))

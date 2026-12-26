@@ -36,7 +36,7 @@ With no trigger, the scan says the setup is waiting and lists what it's watching
 ## Mode
 
 `mode = "buy_options"` (the default): the bot only buys single options, 1 contract per alert.
-A bullish trigger buys a call, a bearish trigger buys a put, around 0.60 delta and 30-60 days out.
+Calls only for now (`directions = ["bull"]`; add "bear" for puts). A bullish trigger buys a call, around 0.60 delta and 30-60 days out.
 `mode = "all"` brings back the spread and credit-spread menu below.
 
 ## Strategy by regime (mode = "all")

@@ -13,6 +13,7 @@ DEFAULTS: dict = {
     "risk_free_rate": 0.04,
     "min_confidence": 60,
     "mode": "buy_options",
+    "directions": ["bull", "bear"],
     "risk": {"account_size": 0, "max_loss_per_trade": 0, "max_contracts": 10,
              "contracts_per_trade": 1},
     "trend": {"bull_threshold": 0.35, "bear_threshold": -0.35, "min_adx": 18,
