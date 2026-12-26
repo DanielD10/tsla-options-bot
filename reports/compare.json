@@ -1,0 +1,122 @@
+{
+  "Spreads picked by IV, +60% on long options (old rules)": {
+    "trades": 146,
+    "win_rate": 0.5547945205479452,
+    "avg_win_R": 0.3572086419753086,
+    "avg_loss_R": -0.33417692307692304,
+    "expectancy_R": 0.04939999999999999,
+    "expectancy_R_90ci": [
+      -0.017255650684931505,
+      0.11889095890410958
+    ],
+    "profit_factor": 1.332039684183873,
+    "max_drawdown": -0.08366820975118097,
+    "cagr_at_2pct_risk": 0.01267406427823925,
+    "final_equity_multiple": 1.1469306854545378,
+    "avg_days_held": 12.479452054794521,
+    "hit_50pct": 0.3333333333333333,
+    "hit_100pct": 0.09523809523809523,
+    "worst_pct": -0.5135,
+    "cost_today": 3511.772381958008
+  },
+  "Buy 1 option, sell at +50%": {
+    "trades": 24,
+    "win_rate": 0.5,
+    "avg_win_R": 0.6577833333333333,
+    "avg_loss_R": -0.39558333333333334,
+    "expectancy_R": 0.13110000000000002,
+    "expectancy_R_90ci": [
+      -0.06541833333333333,
+      0.336968125
+    ],
+    "profit_factor": 1.6628186222877608,
+    "max_drawdown": -0.028647989927990225,
+    "cagr_at_2pct_risk": 0.006329699254993271,
+    "final_equity_multiple": 1.0631255767461252,
+    "avg_days_held": 12.5,
+    "hit_50pct": 0.375,
+    "hit_100pct": 0.08333333333333333,
+    "worst_pct": -0.5213,
+    "cost_today": 4080.408766082764
+  },
+  "Buy 1 option, hold for +100%, stop -50%": {
+    "trades": 57,
+    "win_rate": 0.38596491228070173,
+    "avg_win_R": 0.9239772727272726,
+    "avg_loss_R": -0.37535999999999997,
+    "expectancy_R": 0.12613859649122805,
+    "expectancy_R_90ci": [
+      -0.02811324561403509,
+      0.29947912280701755
+    ],
+    "profit_factor": 1.5472765193033735,
+    "max_drawdown": -0.05754586960469183,
+    "cagr_at_2pct_risk": 0.01304751276365046,
+    "final_equity_multiple": 1.1472159766231596,
+    "avg_days_held": 15.403508771929825,
+    "hit_50pct": 0.2807017543859649,
+    "hit_100pct": 0.24561403508771928,
+    "worst_pct": -0.5857,
+    "cost_today": 4154.3905240173335
+  },
+  "Buy 1 option, +50% alert then stop to +25%, target +100% (new default)": {
+    "trades": 60,
+    "win_rate": 0.45,
+    "avg_win_R": 0.8006703703703703,
+    "avg_loss_R": -0.38764242424242423,
+    "expectancy_R": 0.14709833333333336,
+    "expectancy_R_90ci": [
+      -0.004261833333333349,
+      0.30407608333333336
+    ],
+    "profit_factor": 1.6899438720470286,
+    "max_drawdown": -0.05754586960469207,
+    "cagr_at_2pct_risk": 0.01615725288234593,
+    "final_equity_multiple": 1.1850798772643678,
+    "avg_days_held": 14.2,
+    "hit_50pct": 0.26666666666666666,
+    "hit_100pct": 0.23333333333333334,
+    "worst_pct": -0.5857,
+    "cost_today": 4138.649724456787
+  },
+  "New default with 0.50 delta (cheaper, more leverage)": {
+    "trades": 52,
+    "win_rate": 0.4423076923076923,
+    "avg_win_R": 0.8798999999999999,
+    "avg_loss_R": -0.44193793103448276,
+    "expectancy_R": 0.14272115384615386,
+    "expectancy_R_90ci": [
+      -0.042039999999999994,
+      0.3369290384615383
+    ],
+    "profit_factor": 1.5790717997534367,
+    "max_drawdown": -0.07414240136034646,
+    "cagr_at_2pct_risk": 0.013421601430581465,
+    "final_equity_multiple": 1.1515438640393654,
+    "avg_days_held": 13.538461538461538,
+    "hit_50pct": 0.2692307692307692,
+    "hit_100pct": 0.23076923076923078,
+    "worst_pct": -0.6612,
+    "cost_today": 3053.715114746094
+  },
+  "New default with no entry trigger required": {
+    "trades": 94,
+    "win_rate": 0.40425531914893614,
+    "avg_win_R": 0.8186210526315789,
+    "avg_loss_R": -0.4019446428571428,
+    "expectancy_R": 0.0914755319148936,
+    "expectancy_R_90ci": [
+      -0.03540462765957447,
+      0.22532047872340427
+    ],
+    "profit_factor": 1.382013336946719,
+    "max_drawdown": -0.08979085957931801,
+    "cagr_at_2pct_risk": 0.015330431227444485,
+    "final_equity_multiple": 1.1749036858636313,
+    "avg_days_held": 14.26595744680851,
+    "hit_50pct": 0.22340425531914893,
+    "hit_100pct": 0.2127659574468085,
+    "worst_pct": -0.6109,
+    "cost_today": 4041.6470471649163
+  }
+}
