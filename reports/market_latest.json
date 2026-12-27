@@ -1,0 +1,547 @@
+{
+ "as_of": "2026-12-26T23:59:42.479122-05:00",
+ "picks": [
+  {
+   "symbol": "META",
+   "setup": "trend_call",
+   "score": 33.2,
+   "spot": 736.89,
+   "expiry": "2027-01-22",
+   "dte": 27,
+   "strike": 740.0,
+   "bid": 25.05,
+   "ask": 26.3,
+   "oi": 113,
+   "iv": 0.3251,
+   "earnings": "2027-01-27",
+   "spans_earnings": false,
+   "cost": 2630.0,
+   "breakeven": 766.3,
+   "first_target": 39.45,
+   "full_target": 52.6,
+   "stop": 13.15,
+   "time_exit": "2027-01-01",
+   "move_for_50_in_14d": 771.77,
+   "stats": {
+    "symbol": "META",
+    "close": 736.89,
+    "ret_20d": 0.2092,
+    "rsi14": 68.7,
+    "adx": 24.6,
+    "setups": [
+     "trend_call"
+    ]
+   }
+  },
+  {
+   "symbol": "AVGO",
+   "setup": "trend_call",
+   "score": 43.5,
+   "spot": 398.38,
+   "expiry": "2027-02-19",
+   "dte": 55,
+   "strike": 400.0,
+   "bid": 25.45,
+   "ask": 26.2,
+   "oi": 6342,
+   "iv": 0.4108,
+   "earnings": "2027-03-03",
+   "spans_earnings": false,
+   "cost": 2620.0,
+   "breakeven": 426.2,
+   "first_target": 39.3,
+   "full_target": 52.4,
+   "stop": 13.1,
+   "time_exit": "2027-01-29",
+   "move_for_50_in_14d": 425.97,
+   "stats": {
+    "symbol": "AVGO",
+    "close": 398.38,
+    "ret_20d": 0.3266,
+    "rsi14": 66.4,
+    "adx": 21.7,
+    "setups": [
+     "trend_call"
+    ]
+   }
+  },
+  {
+   "symbol": "PLTR",
+   "setup": "momentum_call",
+   "score": 38.2,
+   "spot": 208.16,
+   "expiry": "2027-01-29",
+   "dte": 34,
+   "strike": 210.0,
+   "bid": 9.9,
+   "ask": 10.3,
+   "oi": 688,
+   "iv": 0.4165,
+   "earnings": "2027-02-01",
+   "spans_earnings": false,
+   "cost": 1030.0,
+   "breakeven": 220.3,
+   "first_target": 15.45,
+   "full_target": 20.6,
+   "stop": 5.15,
+   "time_exit": "2027-01-08",
+   "move_for_50_in_14d": 221.13,
+   "stats": {
+    "symbol": "PLTR",
+    "close": 208.16,
+    "ret_20d": 0.2724,
+    "rsi14": 68.7,
+    "adx": 22.0,
+    "setups": [
+     "momentum_call",
+     "trend_call"
+    ]
+   }
+  },
+  {
+   "symbol": "APP",
+   "setup": "trend_call",
+   "score": 40.6,
+   "spot": 505.65,
+   "expiry": "2027-01-29",
+   "dte": 34,
+   "strike": 520.0,
+   "bid": 23.8,
+   "ask": 26.3,
+   "oi": 175,
+   "iv": 0.4941,
+   "earnings": "2027-02-10",
+   "spans_earnings": false,
+   "cost": 2630.0,
+   "breakeven": 546.3,
+   "first_target": 39.45,
+   "full_target": 52.6,
+   "stop": 13.15,
+   "time_exit": "2027-01-08",
+   "move_for_50_in_14d": 544.39,
+   "stats": {
+    "symbol": "APP",
+    "close": 505.65,
+    "ret_20d": 0.3343,
+    "rsi14": 74.1,
+    "adx": 30.8,
+    "setups": [
+     "trend_call"
+    ]
+   }
+  }
+ ],
+ "rows": [
+  {
+   "symbol": "SPY",
+   "close": 740.23,
+   "ret_20d": 0.0362,
+   "rsi14": 57.5,
+   "adx": 24.3,
+   "setups": []
+  },
+  {
+   "symbol": "QQQ",
+   "close": 680.84,
+   "ret_20d": 0.0759,
+   "rsi14": 56.9,
+   "adx": 19.6,
+   "setups": []
+  },
+  {
+   "symbol": "IWM",
+   "close": 268.07,
+   "ret_20d": 0.0011,
+   "rsi14": 50.2,
+   "adx": 22.7,
+   "setups": []
+  },
+  {
+   "symbol": "DIA",
+   "close": 504.53,
+   "ret_20d": 0.0088,
+   "rsi14": 54.3,
+   "adx": 21.0,
+   "setups": []
+  },
+  {
+   "symbol": "SMH",
+   "close": 448.65,
+   "ret_20d": 0.0648,
+   "rsi14": 48.9,
+   "adx": 18.9,
+   "setups": []
+  },
+  {
+   "symbol": "XLF",
+   "close": 56.1,
+   "ret_20d": -0.0034,
+   "rsi14": 55.4,
+   "adx": 15.7,
+   "setups": []
+  },
+  {
+   "symbol": "XLE",
+   "close": 62.08,
+   "ret_20d": 0.0262,
+   "rsi14": 54.9,
+   "adx": 20.0,
+   "setups": []
+  },
+  {
+   "symbol": "XLV",
+   "close": 181.48,
+   "ret_20d": -0.008,
+   "rsi14": 54.1,
+   "adx": 17.9,
+   "setups": []
+  },
+  {
+   "symbol": "GLD",
+   "close": 332.44,
+   "ret_20d": 0.0152,
+   "rsi14": 42.5,
+   "adx": 23.9,
+   "setups": []
+  },
+  {
+   "symbol": "SLV",
+   "close": 38.3,
+   "ret_20d": 0.0323,
+   "rsi14": 41.9,
+   "adx": 26.0,
+   "setups": []
+  },
+  {
+   "symbol": "TLT",
+   "close": 79.67,
+   "ret_20d": -0.0234,
+   "rsi14": 43.0,
+   "adx": 13.1,
+   "setups": []
+  },
+  {
+   "symbol": "NVDA",
+   "close": 141.83,
+   "ret_20d": -0.0485,
+   "rsi14": 47.4,
+   "adx": 33.2,
+   "setups": []
+  },
+  {
+   "symbol": "AAPL",
+   "close": 345.67,
+   "ret_20d": -0.0279,
+   "rsi14": 53.1,
+   "adx": 15.8,
+   "setups": []
+  },
+  {
+   "symbol": "MSFT",
+   "close": 466.63,
+   "ret_20d": -0.0476,
+   "rsi14": 49.8,
+   "adx": 22.8,
+   "setups": []
+  },
+  {
+   "symbol": "AMZN",
+   "close": 274.21,
+   "ret_20d": 0.1218,
+   "rsi14": 63.7,
+   "adx": 11.7,
+   "setups": []
+  },
+  {
+   "symbol": "GOOGL",
+   "close": 292.91,
+   "ret_20d": 0.0734,
+   "rsi14": 56.0,
+   "adx": 15.4,
+   "setups": []
+  },
+  {
+   "symbol": "META",
+   "close": 736.89,
+   "ret_20d": 0.2092,
+   "rsi14": 68.7,
+   "adx": 24.6,
+   "setups": [
+    "trend_call"
+   ]
+  },
+  {
+   "symbol": "TSLA",
+   "close": 393.52,
+   "ret_20d": 0.0352,
+   "rsi14": 55.3,
+   "adx": 12.3,
+   "setups": []
+  },
+  {
+   "symbol": "AVGO",
+   "close": 398.38,
+   "ret_20d": 0.3266,
+   "rsi14": 66.4,
+   "adx": 21.7,
+   "setups": [
+    "trend_call"
+   ]
+  },
+  {
+   "symbol": "AMD",
+   "close": 481.1,
+   "ret_20d": 0.1849,
+   "rsi14": 52.0,
+   "adx": 15.7,
+   "setups": []
+  },
+  {
+   "symbol": "NFLX",
+   "close": 65.59,
+   "ret_20d": 0.104,
+   "rsi14": 64.2,
+   "adx": 22.1,
+   "setups": []
+  },
+  {
+   "symbol": "PLTR",
+   "close": 208.16,
+   "ret_20d": 0.2724,
+   "rsi14": 68.7,
+   "adx": 22.0,
+   "setups": [
+    "momentum_call",
+    "trend_call"
+   ]
+  },
+  {
+   "symbol": "MU",
+   "close": 760.19,
+   "ret_20d": 0.2643,
+   "rsi14": 49.9,
+   "adx": 17.5,
+   "setups": []
+  },
+  {
+   "symbol": "ORCL",
+   "close": 120.04,
+   "ret_20d": 0.1556,
+   "rsi14": 58.2,
+   "adx": 19.5,
+   "setups": []
+  },
+  {
+   "symbol": "CRM",
+   "close": 156.67,
+   "ret_20d": -0.2033,
+   "rsi14": 27.4,
+   "adx": 44.7,
+   "setups": []
+  },
+  {
+   "symbol": "COIN",
+   "close": 101.72,
+   "ret_20d": -0.0193,
+   "rsi14": 46.4,
+   "adx": 37.9,
+   "setups": []
+  },
+  {
+   "symbol": "MSTR",
+   "close": 65.9,
+   "ret_20d": -0.1758,
+   "rsi14": 40.7,
+   "adx": 46.1,
+   "setups": []
+  },
+  {
+   "symbol": "HOOD",
+   "close": 76.64,
+   "ret_20d": 0.1651,
+   "rsi14": 55.1,
+   "adx": 20.0,
+   "setups": []
+  },
+  {
+   "symbol": "UBER",
+   "close": 61.67,
+   "ret_20d": -0.0705,
+   "rsi14": 44.6,
+   "adx": 32.9,
+   "setups": []
+  },
+  {
+   "symbol": "LLY",
+   "close": 1349.81,
+   "ret_20d": -0.0305,
+   "rsi14": 48.2,
+   "adx": 20.5,
+   "setups": []
+  },
+  {
+   "symbol": "JPM",
+   "close": 311.5,
+   "ret_20d": -0.0165,
+   "rsi14": 48.7,
+   "adx": 28.6,
+   "setups": []
+  },
+  {
+   "symbol": "BAC",
+   "close": 47.45,
+   "ret_20d": -0.0158,
+   "rsi14": 51.9,
+   "adx": 31.5,
+   "setups": []
+  },
+  {
+   "symbol": "XOM",
+   "close": 160.16,
+   "ret_20d": 0.0132,
+   "rsi14": 52.2,
+   "adx": 19.6,
+   "setups": []
+  },
+  {
+   "symbol": "BA",
+   "close": 162.22,
+   "ret_20d": -0.014,
+   "rsi14": 48.7,
+   "adx": 26.4,
+   "setups": []
+  },
+  {
+   "symbol": "INTC",
+   "close": 57.07,
+   "ret_20d": 0.0477,
+   "rsi14": 46.4,
+   "adx": 22.5,
+   "setups": []
+  },
+  {
+   "symbol": "SHOP",
+   "close": 179.99,
+   "ret_20d": 0.3493,
+   "rsi14": 70.4,
+   "adx": 22.9,
+   "setups": [
+    "momentum_call",
+    "trend_call"
+   ],
+   "skip": "no liquid strike (no bids, wide spread or low open interest)"
+  },
+  {
+   "symbol": "SMCI",
+   "close": 27.68,
+   "ret_20d": 0.1875,
+   "rsi14": 57.9,
+   "adx": 20.3,
+   "setups": []
+  },
+  {
+   "symbol": "ARM",
+   "close": 184.79,
+   "ret_20d": 0.1441,
+   "rsi14": 52.4,
+   "adx": 18.7,
+   "setups": []
+  },
+  {
+   "symbol": "TSM",
+   "close": 348.11,
+   "ret_20d": 0.02,
+   "rsi14": 47.4,
+   "adx": 18.3,
+   "setups": []
+  },
+  {
+   "symbol": "WMT",
+   "close": 124.71,
+   "ret_20d": -0.0529,
+   "rsi14": 52.9,
+   "adx": 17.4,
+   "setups": []
+  },
+  {
+   "symbol": "COST",
+   "close": 1051.81,
+   "ret_20d": -0.0322,
+   "rsi14": 51.5,
+   "adx": 25.2,
+   "setups": []
+  },
+  {
+   "symbol": "DIS",
+   "close": 136.27,
+   "ret_20d": 0.0934,
+   "rsi14": 72.1,
+   "adx": 41.5,
+   "setups": [
+    "trend_call"
+   ],
+   "skip": "no liquid strike (no bids, wide spread or low open interest)"
+  },
+  {
+   "symbol": "SOFI",
+   "close": 13.36,
+   "ret_20d": 0.0222,
+   "rsi14": 49.5,
+   "adx": 23.7,
+   "setups": []
+  },
+  {
+   "symbol": "RKLB",
+   "close": 56.44,
+   "ret_20d": 0.2003,
+   "rsi14": 49.7,
+   "adx": 11.5,
+   "setups": []
+  },
+  {
+   "symbol": "APP",
+   "close": 505.65,
+   "ret_20d": 0.3343,
+   "rsi14": 74.1,
+   "adx": 30.8,
+   "setups": [
+    "trend_call"
+   ]
+  },
+  {
+   "symbol": "CRWD",
+   "close": 259.64,
+   "ret_20d": 0.2405,
+   "rsi14": 58.8,
+   "adx": 12.5,
+   "setups": []
+  },
+  {
+   "symbol": "PANW",
+   "close": 500.95,
+   "ret_20d": 0.4066,
+   "rsi14": 72.2,
+   "adx": 30.3,
+   "setups": [
+    "momentum_call"
+   ],
+   "skip": "no liquid strike (no bids, wide spread or low open interest)"
+  },
+  {
+   "symbol": "NOW",
+   "close": 80.26,
+   "ret_20d": -0.1291,
+   "rsi14": 37.3,
+   "adx": 48.8,
+   "setups": []
+  },
+  {
+   "symbol": "IBIT",
+   "close": 28.1,
+   "ret_20d": -0.1752,
+   "rsi14": 41.5,
+   "adx": 46.6,
+   "setups": []
+  }
+ ]
+}
