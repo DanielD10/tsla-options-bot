@@ -92,6 +92,23 @@ def cmd_diagnose(args) -> int:
     return 0
 
 
+def cmd_range_report(args) -> int:
+    import json as _json
+
+    from .data import YahooProvider
+    from .range_setup import report
+
+    cfg = config.load(args.config)
+    hist = YahooProvider(cfg["symbol"]).history(years=args.years)
+    text, data = report(hist, cfg, args.since)
+    out = ROOT / "reports"
+    out.mkdir(exist_ok=True)
+    (out / "range.md").write_text(text)
+    (out / "range.json").write_text(_json.dumps(data, indent=2, default=str))
+    print(text)
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="tslabot", description="TSLA options alert bot (alerts only, never trades)")
     p.add_argument("--config", default=None)
@@ -113,6 +130,10 @@ def main(argv=None) -> int:
     dg = sub.add_parser("diagnose", help="every bullish trigger since a date, and how one call would have done")
     dg.add_argument("--since", required=True)
     dg.set_defaults(func=cmd_diagnose)
+    rg = sub.add_parser("range-report", help="backtest the range setup and list recent trades")
+    rg.add_argument("--years", type=int, default=12)
+    rg.add_argument("--since", required=True)
+    rg.set_defaults(func=cmd_range_report)
     args = p.parse_args(argv)
     return args.func(args)
 

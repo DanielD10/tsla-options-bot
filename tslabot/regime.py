@@ -171,4 +171,5 @@ STRATEGY_LABELS = {
     "bull_put_credit": "Bull put credit spread",
     "bear_call_credit": "Bear call credit spread",
     "iron_condor": "Iron condor",
+    "range_call": "Range call (bought near the range bottom)",
 }

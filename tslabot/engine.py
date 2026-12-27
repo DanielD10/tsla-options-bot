@@ -48,6 +48,10 @@ class ScanResult:
     waiting_on_trigger: bool = False
     chain: object = None                              # prepared chain, reused by the position monitor
     r: float = 0.04
+    df: object = None                                 # indicator frame, used by the range setup
+    ctx: object = None
+    exps: list = field(default_factory=list)
+    range: object = None
 
 
 def market_open(now: datetime | None = None) -> bool:
@@ -127,6 +131,7 @@ def scan(provider: Provider, cfg: dict, now: datetime | None = None, record_iv: 
 
     result.chain = chain
     result.r = r
+    result.df, result.ctx, result.exps = df, ctx, exps
     result.triggers = trig.for_direction(trig.find(df), trend.direction)
 
     primary = pick_strategy(trend, vol, cfg)
@@ -163,3 +168,14 @@ def scan(provider: Provider, cfg: dict, now: datetime | None = None, record_iv: 
         result.reason_no_trade = (f"Best setup ({top.label}) scored {top.confidence:.0f}, "
                                   f"under the {cfg['min_confidence']} alert bar.")
     return result
+
+
+_trend_scan = scan
+
+
+def scan(provider: Provider, cfg: dict, now: datetime | None = None, record_iv: bool = True) -> ScanResult:
+    """Trend rules first; if they find no trade, the range setup gets a look (tslabot/range_setup.py)."""
+    from .range_setup import try_range
+    res = _trend_scan(provider, cfg, now=now, record_iv=record_iv)
+    try_range(res, cfg)
+    return res

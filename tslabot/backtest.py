@@ -111,7 +111,7 @@ def _exit_loop(trade: Trade, dfi: pd.DataFrame, start_i: int, base_iv: pd.Series
     idx = dfi.index
     X = cfg["exits"]
     stop = trade.stop
-    long_single = trade.strategy in ("long_call", "long_put")
+    long_single = trade.strategy in ("long_call", "long_put", "range_call")
     first = entry * (1 + X.get("long_first_target", 9e9)) if long_single else None
     first_hit = False
     for j in range(start_i + 1, len(dfi)):
@@ -141,6 +141,8 @@ def _exit_loop(trade: Trade, dfi: pd.DataFrame, start_i: int, base_iv: pd.Series
                     reason = "trail stop" if first_hit else "stop"
                 elif val >= trade.take_profit:
                     reason = "target"
+        if reason is None and getattr(trade, "range_top", None) and s >= trade.range_top:
+            reason = "range top"
         if reason is None and d >= trade.time_exit:
             reason = "time"
         if reason is None and d >= trade.expiry:
@@ -403,7 +405,7 @@ def compare(hist: pd.DataFrame, cfg: dict) -> tuple[str, dict]:
     for name, c in variants(cfg):
         fills = run(hist, c)
         s = summarize(fills)
-        longs = [f for f in fills if f.strategy in ("long_call", "long_put")]
+        longs = [f for f in fills if f.strategy in ("long_call", "long_put", "range_call")]
         if longs:
             r = np.array([f.r_mult for f in longs])
             s["hit_50pct"] = float((r >= 0.5).mean())

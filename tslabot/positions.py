@@ -66,6 +66,7 @@ def open_from_alert(trade: Trade, now: datetime, issue_number: int | None,
         "time_exit": trade.time_exit.isoformat(),
         "last_mark": None,
         "first_target_hit": False,
+        "range_top": getattr(trade, "range_top", None),
         "events": [],
     }
     positions.append(pos)
@@ -84,7 +85,7 @@ def exit_levels(pos: dict, cfg: dict) -> tuple[float, float]:
     X = cfg["exits"]
     e = entry_basis(pos)
     s = pos["strategy"]
-    if s in ("long_call", "long_put"):
+    if s in ("long_call", "long_put", "range_call"):
         stop = e * (1 - X["long_stop"])
         if pos.get("first_target_hit"):
             stop = e * (1 + X.get("long_trail_lock", 0.0))
@@ -119,7 +120,7 @@ def price_position(pos: dict, chain: pd.DataFrame) -> dict | None:
 
 def first_target_reached(pos: dict, mark: dict, cfg: dict) -> bool:
     X = cfg["exits"]
-    if pos["strategy"] not in ("long_call", "long_put") or pos.get("first_target_hit"):
+    if pos["strategy"] not in ("long_call", "long_put", "range_call") or pos.get("first_target_hit"):
         return False
     ft = X.get("long_first_target")
     if ft is None or ft >= X["long_take_profit"]:
@@ -170,6 +171,8 @@ def check_exit(pos: dict, mark: dict, spot: float, now: datetime, cfg: dict) -> 
         call_short = next(l["strike"] for l in pos["legs"] if l["side"] < 0 and l["kind"] == "call")
         if spot < put_short or spot > call_short:
             return "short strike breached"
+    if pos.get("range_top") and spot >= pos["range_top"]:
+        return "range top"
     if today >= date.fromisoformat(pos["time_exit"]):
         return "time"
     return None
@@ -181,6 +184,7 @@ REASON_TEXT = {
     "trail stop": "it fell back to the raised stop, so take the locked-in gain",
     "invalidation": "TSLA closed past the level that breaks the setup",
     "short strike breached": "TSLA closed past a short strike",
+    "range top": "TSLA reached the top of the range",
     "time": "time exit reached (too close to expiry to keep the edge)",
 }
 

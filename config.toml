@@ -70,6 +70,17 @@ extra_event_dates = []
 # (pullback bounce, breakout, MACD or RSI-50 cross, 50-day reclaim, and the bearish mirrors).
 require = true
 
+[range]
+# Buy a call near the bottom of a sideways range, sell near the top. Looks only when the trend
+# rules find nothing. Details in tslabot/range_setup.py.
+enabled = true
+lookback = 60               # sessions used to draw the range
+entry_zone = 0.30           # bottom 30% of the range
+max_adx = 22                # above this TSLA is trending, not ranging
+delta = 0.55
+dte = [21, 45, 30]
+time_exit_dte = 10
+
 [monitor]
 # After an entry alert the bot watches that trade and sends a SELL / CLOSE alert when an exit hits.
 # Stops and targets are checked on every scan; "TSLA closes beyond" levels only on the last scan

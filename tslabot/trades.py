@@ -71,6 +71,7 @@ class Trade:
     confidence_parts: dict = field(default_factory=dict)
     contracts: int | None = None
     first_target: float | None = None   # long options: the +50% level that raises the stop
+    range_top: float | None = None      # range calls: sell when TSLA reaches this
 
     @property
     def label(self) -> str:
