@@ -73,7 +73,7 @@ require = true
 [range]
 # Buy a call near the bottom of a sideways range, sell near the top. Looks only when the trend
 # rules find nothing. Details in tslabot/range_setup.py.
-enabled = true
+enabled = false             # off: lost money in every backtested version (reports/range.md)
 lookback = 60               # sessions used to draw the range
 entry_zone = 0.30           # bottom 30% of the range
 max_adx = 22                # above this TSLA is trending, not ranging
