@@ -27,7 +27,8 @@ from .triggers import Trigger
 from .trades import Context, Trade, build_trade, score, size
 
 DEFAULTS = {"enabled": True, "lookback": 60, "min_width": 0.10, "max_width": 0.40, "max_adx": 22,
-            "entry_zone": 0.30, "min_touches": 3, "delta": 0.55, "dte": [21, 45, 30], "time_exit_dte": 10}
+            "entry_zone": 0.30, "min_touches": 3, "rsi_dip": 42, "delta": 0.55, "dte": [21, 45, 30],
+            "time_exit_dte": 10}
 
 
 def settings(cfg: dict) -> dict:
@@ -78,7 +79,7 @@ def bounce(df: pd.DataFrame, rng: Range, cfg: dict) -> Trigger | None:
     last, prev = df.iloc[-1], df.iloc[-2]
     if rng.pos > s["entry_zone"] or float(last["close"]) < rng.low * 0.97:
         return None
-    dipped = float(df["rsi14"].iloc[-4:].min()) <= 42
+    dipped = float(df["rsi14"].iloc[-4:].min()) <= s["rsi_dip"]
     turning = last["close"] > prev["close"] and last["rsi14"] > prev["rsi14"]
     if dipped and turning:
         return Trigger("range_bounce", "range",
@@ -235,45 +236,97 @@ def run(hist: pd.DataFrame, cfg: dict, with_trend: bool = False, since: str | No
     return fills
 
 
+VARIANTS = [
+    ("Strict (current)", {}),
+    ("Looser: ADX < 25, RSI dip 45, bottom 35%, 2 touches",
+     {"max_adx": 25, "rsi_dip": 45, "entry_zone": 0.35, "min_touches": 2}),
+    ("Loosest: ADX < 30, RSI dip 50, bottom 40%, 2 touches, width to 50%",
+     {"max_adx": 30, "rsi_dip": 50, "entry_zone": 0.40, "min_touches": 2, "max_width": 0.50}),
+]
+
+
+def _with(cfg: dict, over: dict) -> dict:
+    c = copy.deepcopy(cfg)
+    c["range"] = {**settings(cfg), **over}
+    return c
+
+
+def _row(name, fills, spot_now):
+    from .backtest import summarize
+    closed = [f for f in fills if f.reason != "still open"]
+    s = summarize(closed)
+    if not s.get("trades"):
+        return f"| {name} | 0 | | | | | | |", s
+    r = np.array([f.r_mult for f in closed])
+    dollars = np.mean([f.r_mult * f.entry_pct_spot * spot_now * 100 for f in closed])
+    lo, hi = s["expectancy_R_90ci"]
+    return (f"| {name} | {s['trades']} | {s['win_rate']:.0%} | {s['expectancy_R']:+.2f}R | "
+            f"{lo:+.2f} to {hi:+.2f} | {(r >= 0.5).mean():.0%} | {(r >= 0.95).mean():.0%} | ${dollars:+,.0f} |"), s
+
+
+def day_log(hist: pd.DataFrame, cfg: dict, since: str) -> list[dict]:
+    """Every session since `since` where TSLA sat in the bottom 40% of its 60-day range, and why the
+    strict rules did or didn't fire."""
+    df = ind.add_all(hist)
+    out = []
+    for i in range(int(df.index.searchsorted(pd.Timestamp(since))), len(df)):
+        w = df.iloc[max(0, i - 260): i + 1]
+        rng = read_range(w, cfg)
+        if rng is None or rng.pos > 0.40:
+            continue
+        trg = bounce(w, rng, cfg)
+        out.append({"date": str(df.index[i].date()), "close": round(float(w["close"].iloc[-1]), 2),
+                    "range": f"{rng.low:,.0f}-{rng.high:,.0f}", "pos": round(rng.pos, 2),
+                    "adx": round(rng.adx, 1), "rsi_low4": round(float(w["rsi14"].iloc[-4:].min()), 1),
+                    "up_day": bool(w["close"].iloc[-1] > w["close"].iloc[-2]),
+                    "range_ok": rng.ok, "why_not": rng.why_not, "fires": trg is not None})
+    return out
+
+
 def report(hist: pd.DataFrame, cfg: dict, recent_since: str) -> tuple[str, dict]:
-    from .backtest import run as trend_run, summarize
+    from .backtest import run as trend_run
 
     spot_now = float(hist["close"].iloc[-1])
-    sets = {
-        "Trend calls only (current bot)": [f for f in trend_run(hist, cfg)],
-        "Range calls only": run(hist, cfg),
-        "Trend + range calls": run(hist, cfg, with_trend=True),
-    }
     data = {}
+    head = ["| Rules | Trades | Win rate | Avg per trade | 90% range | Hit +50% | Doubled | Avg $ per trade |",
+            "|---|---|---|---|---|---|---|---|"]
     lines = ["# Range setup: backtest on real TSLA history", "",
              "One call per trade, one trade at a time. R is the return on the premium paid (+1.00R = doubled). "
              f"Dollar figures are for one contract scaled to today's TSLA price (${spot_now:,.2f}). "
-             "Option prices are modeled, not real fills.", "",
-             "| Rules | Trades | Win rate | Avg per trade | 90% range | Hit +50% | Doubled | Avg $ per trade |",
-             "|---|---|---|---|---|---|---|---|"]
-    for name, fills in sets.items():
-        closed = [f for f in fills if f.reason != "still open"]
-        s = summarize(closed)
-        data[name] = s
-        if not s.get("trades"):
-            lines.append(f"| {name} | 0 | | | | | | |")
-            continue
-        r = np.array([f.r_mult for f in closed])
-        dollars = np.mean([f.r_mult * f.entry_pct_spot * spot_now * 100 for f in closed])
-        lo, hi = s["expectancy_R_90ci"]
-        lines.append(f"| {name} | {s['trades']} | {s['win_rate']:.0%} | {s['expectancy_R']:+.2f}R | "
-                     f"{lo:+.2f} to {hi:+.2f} | {(r >= 0.5).mean():.0%} | {(r >= 0.95).mean():.0%} | ${dollars:+,.0f} |")
-    recent = run(hist, cfg, with_trend=True, since=recent_since)
+             "Option prices are modeled, not real fills.", "", "## Full history (about 11 years)", ""] + head
+    row, data["Trend calls only (current bot)"] = _row("Trend calls only (current bot)", trend_run(hist, cfg), spot_now)
+    lines.append(row)
+    recent_sets = {}
+    for name, over in VARIANTS:
+        c = _with(cfg, over)
+        row, data[f"Range only: {name}"] = _row(f"Range only: {name}", run(hist, c), spot_now)
+        lines.append(row)
+        row, data[f"Trend + range: {name}"] = _row(f"Trend + range: {name}", run(hist, c, with_trend=True), spot_now)
+        lines.append(row)
+        recent_sets[name] = run(hist, c, with_trend=True, since=recent_since)
+
     lines += ["", f"## Trades since {recent_since} (trend + range, one at a time)", ""]
-    if not recent:
-        lines.append("None.")
-    else:
+    for name, fills in recent_sets.items():
+        lines.append(f"**{name}**")
+        if not fills:
+            lines += ["None.", ""]
+            continue
         lines += ["| Bought | Setup | Exit | Why | Result | P&L on 1 contract |", "|---|---|---|---|---|---|"]
         total = 0
-        for f in recent:
+        for f in fills:
             usd = round(f.pnl * 100)
             total += usd
             lines.append(f"| {f.entry_date} | {f.direction} | {f.exit_date} | {f.reason} | {f.r_mult:+.0%} | ${usd:+,} |")
-        lines.append(f"\nTotal: ${total:+,} on one contract per trade.")
-    data["recent"] = [f.__dict__ for f in recent]
+        lines += [f"Total: ${total:+,} on one contract per trade.", ""]
+        data[f"recent: {name}"] = [f.__dict__ for f in fills]
+
+    log = day_log(hist, cfg, recent_since)
+    data["day_log"] = log
+    lines += [f"## Days since {recent_since} in the bottom 40% of the range (strict rules)", "",
+              "| Day | TSLA | Range | Position | ADX | RSI low (4d) | Up day | Fires? | Why not |",
+              "|---|---|---|---|---|---|---|---|---|"]
+    for d in log:
+        lines.append(f"| {d['date']} | ${d['close']:,.2f} | ${d['range']} | {d['pos']:.0%} | {d['adx']} | "
+                     f"{d['rsi_low4']} | {'yes' if d['up_day'] else 'no'} | {'yes' if d['fires'] else 'no'} | "
+                     f"{d['why_not'] or ('no RSI dip or no up day' if not d['fires'] else '')} |")
     return "\n".join(lines) + "\n", data
