@@ -1,0 +1,51 @@
+{
+  "Trend calls only (current bot)": {
+    "trades": 31,
+    "win_rate": 0.45161290322580644,
+    "avg_win_R": 1.0485071428571429,
+    "avg_loss_R": -0.4119176470588235,
+    "expectancy_R": 0.24762903225806449,
+    "expectancy_R_90ci": [
+      -0.007731451612903208,
+      0.516846935483871
+    ],
+    "profit_factor": 2.0962356838888416,
+    "max_drawdown": -0.03132026230998821,
+    "cagr_at_2pct_risk": 0.015393715618377879,
+    "final_equity_multiple": 1.1601359153628898,
+    "avg_days_held": 13.935483870967742
+  },
+  "Range calls only": {
+    "trades": 5,
+    "win_rate": 0.2,
+    "avg_win_R": 1.43,
+    "avg_loss_R": -0.53255,
+    "expectancy_R": -0.14004000000000003,
+    "expectancy_R_90ci": [
+      -0.62606,
+      0.354
+    ],
+    "profit_factor": 0.671298469627265,
+    "max_drawdown": -0.025530929795999985,
+    "cagr_at_2pct_risk": -0.0027105099205108063,
+    "final_equity_multiple": 0.9854502594909196,
+    "avg_days_held": 6.2
+  },
+  "Trend + range calls": {
+    "trades": 35,
+    "win_rate": 0.42857142857142855,
+    "avg_win_R": 1.0739400000000001,
+    "avg_loss_R": -0.43294499999999997,
+    "expectancy_R": 0.21286285714285716,
+    "expectancy_R_90ci": [
+      -0.024437857142857115,
+      0.4601581428571429
+    ],
+    "profit_factor": 1.86040952083983,
+    "max_drawdown": -0.038457528845239695,
+    "cagr_at_2pct_risk": 0.014857778509146824,
+    "final_equity_multiple": 1.1541957057380807,
+    "avg_days_held": 12.8
+  },
+  "recent": []
+}
