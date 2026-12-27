@@ -126,3 +126,24 @@ Black-Scholes, using realized volatility x1.10 as implied vol, a simple put skew
 cost on every fill. It tests the rules' logic, not real fills, and it can't see earnings IV crush.
 It also runs every setup with a random direction 20 times to check whether the trend call adds
 anything beyond a coin flip.
+
+## Market-wide scan
+
+`python -m tslabot.market` checks the 49 liquid stocks and ETFs in `market.toml` once a day,
+between 3 and 4 PM New York time (`.github/workflows/market-scan.yml`). It looks for two call setups:
+
+- **momentum_call:** uptrend leader within 3% of its 52-week high after a 12%+ month, RSI 60-76.
+- **trend_call:** 8-40% month above rising 20/50/200-day averages, at a 20-day high, ADX 20+.
+
+For each hit it picks one call: an expiry 25-60 days out that ends before the next earnings report
+when one fits, and the first strike at or above the stock price with a real bid, a spread under 10%
+and open interest of 100+. The best 3 new setups each day become GitHub issues labeled `alert` and
+`market-scan` (plus ntfy / Discord if set), with entry limit, +50% / +100% targets, -50% stop and the
+21-day time exit from `config.toml`. Each ticker waits 10 days before it can alert again.
+
+It doesn't track the trade after the alert, unlike the TSLA scan. History check (12 years, 55 large
+stocks, modeled option prices): calls on these setups touched +50% about 37% of the time, +100%
+about 21%, and about half hit the -50% stop, for an average trade of about +3%.
+
+Run it now without alerts: Actions > Market scan > Run workflow with "force" ticked. The report
+lands in `reports/market_latest.md`.

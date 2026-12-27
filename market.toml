@@ -1,0 +1,29 @@
+# Daily market-wide setup scan (python -m tslabot.market). Separate from config.toml, which
+# drives the TSLA bot. Exits (+50% first target, +100% full target, -50% stop, 21-day time exit)
+# come from config.toml [exits] so both scans follow the same rules.
+
+# Liquid optionable stocks and ETFs to check every day.
+universe = [
+  "SPY", "QQQ", "IWM", "DIA", "SMH", "XLF", "XLE", "XLV", "GLD", "SLV", "TLT",
+  "NVDA", "AAPL", "MSFT", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "AMD", "NFLX",
+  "PLTR", "MU", "ORCL", "CRM", "COIN", "MSTR", "HOOD", "UBER", "LLY", "JPM", "BAC",
+  "XOM", "BA", "INTC", "SHOP", "SMCI", "ARM", "TSM", "WMT", "COST", "DIS", "SOFI",
+  "RKLB", "APP", "CRWD", "PANW", "NOW", "IBIT",
+]
+
+# Setups to alert on. Calls only, matching config.toml directions = ["bull"].
+# momentum_call: uptrend leader within 3% of its 52-week high after a 12%+ month.
+# trend_call: strong 8-40% month above rising 20/50/200-day averages, at a 20-day high.
+setups = ["momentum_call", "trend_call"]
+
+max_alerts_per_day = 3      # best-ranked setups only
+cooldown_days = 10          # don't alert the same ticker again inside this many days
+
+[contract]
+dte = [25, 60, 45]          # [min, max, target] days to expiry
+prefer_before_earnings = true   # pick an expiry that ends before the next earnings report when one fits
+max_otm_steps = 2           # start at the first strike at or above the stock price, try up to 2 more
+
+[liquidity]
+min_open_interest = 100
+max_spread_pct = 0.10       # bid-ask spread as a share of mid
