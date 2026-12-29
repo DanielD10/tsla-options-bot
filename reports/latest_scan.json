@@ -1,47 +1,46 @@
 {
-  "as_of": "2026-12-26T12:16:19.547735-05:00",
-  "spot": 393.5199890136719,
-  "paper": true,
+  "as_of": "2026-12-29T15:47:06.305830-05:00",
+  "spot": 384.5299987792969,
+  "paper": false,
   "trend": {
-    "score": 0.4933304136314881,
+    "score": 0.3012393285603927,
     "direction": "neutral",
-    "adx": 12.333260340787202,
-    "rsi": 55.27358109278721,
+    "adx": 10.758547448585453,
+    "rsi": 50.907096715231525,
     "reasons": [
       "price above 50-day average",
       "50-day above 200-day (long-term uptrend)",
       "price above 20-day average",
       "9-day EMA above 21-day",
       "MACD above its signal line",
-      "buyers in control (+DI > -DI)",
-      "ADX 12 (no trend)"
+      "ADX 11 (no trend)"
     ],
     "momentum_ok": true
   },
   "vol": {
-    "iv": 0.36627586042359467,
-    "hv20": 0.5670334184271072,
-    "iv_rank": 55.13840412021083,
-    "iv_percentile": 72.90836653386454,
-    "regime": "high",
+    "iv": 0.46386016049385076,
+    "hv20": 0.5240054622122069,
+    "iv_rank": 34.878524697405055,
+    "iv_percentile": 56.573705179282875,
+    "regime": "mid",
     "source": "hv_proxy",
-    "iv_hv_ratio": 0.6459511000949583
+    "iv_hv_ratio": 0.8852200863242166
   },
   "indicators": {
-    "sma20": 385.5,
-    "sma50": 382.97,
-    "sma200": 378.92,
-    "rsi14": 55.27,
-    "macd": 1.41,
-    "signal": -1.24,
-    "hist": 2.65,
-    "adx": 12.33,
-    "atr14": 16.35,
-    "hv20": 0.57
+    "sma20": 383.33,
+    "sma50": 384.03,
+    "sma200": 378.84,
+    "rsi14": 50.91,
+    "macd": 1.39,
+    "signal": -0.28,
+    "hist": 1.68,
+    "adx": 10.76,
+    "atr14": 15.48,
+    "hv20": 0.52
   },
   "best": null,
   "candidates": [],
-  "reason_no_trade": "iron_condor fits the regime but no contracts passed the liquidity filters.",
+  "reason_no_trade": "No edge: trend is neutral and implied volatility is mid (IV rank 35). Sitting out is the trade.",
   "triggers": [
     {
       "name": "range_middle",
