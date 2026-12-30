@@ -1,46 +1,45 @@
 {
-  "as_of": "2026-12-29T15:47:06.305830-05:00",
-  "spot": 384.5299987792969,
+  "as_of": "2026-12-30T15:14:57.747159-05:00",
+  "spot": 384.1300048828125,
   "paper": false,
   "trend": {
-    "score": 0.3012393285603927,
+    "score": 0.12,
     "direction": "neutral",
-    "adx": 10.758547448585453,
-    "rsi": 50.907096715231525,
+    "adx": 9.999819730069396,
+    "rsi": 50.71793114971412,
     "reasons": [
-      "price above 50-day average",
       "50-day above 200-day (long-term uptrend)",
       "price above 20-day average",
       "9-day EMA above 21-day",
       "MACD above its signal line",
-      "ADX 11 (no trend)"
+      "ADX 10 (no trend)"
     ],
     "momentum_ok": true
   },
   "vol": {
-    "iv": 0.46386016049385076,
-    "hv20": 0.5240054622122069,
-    "iv_rank": 34.878524697405055,
-    "iv_percentile": 56.573705179282875,
+    "iv": 0.48835127507932485,
+    "hv20": 0.5127433636968605,
+    "iv_rank": 39.687784755401985,
+    "iv_percentile": 62.15139442231076,
     "regime": "mid",
     "source": "hv_proxy",
-    "iv_hv_ratio": 0.8852200863242166
+    "iv_hv_ratio": 0.9524282704671796
   },
   "indicators": {
-    "sma20": 383.33,
-    "sma50": 384.03,
-    "sma200": 378.84,
-    "rsi14": 50.91,
-    "macd": 1.39,
-    "signal": -0.28,
-    "hist": 1.68,
-    "adx": 10.76,
-    "atr14": 15.48,
-    "hv20": 0.52
+    "sma20": 381.3,
+    "sma50": 384.35,
+    "sma200": 378.78,
+    "rsi14": 50.72,
+    "macd": 1.27,
+    "signal": 0.03,
+    "hist": 1.25,
+    "adx": 10.0,
+    "atr14": 14.96,
+    "hv20": 0.51
   },
   "best": null,
   "candidates": [],
-  "reason_no_trade": "No edge: trend is neutral and implied volatility is mid (IV rank 35). Sitting out is the trade.",
+  "reason_no_trade": "No edge: trend is neutral and implied volatility is mid (IV rank 40). Sitting out is the trade.",
   "triggers": [
     {
       "name": "range_middle",
